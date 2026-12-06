@@ -13,6 +13,7 @@ import {
   Flag,
 } from 'lucide-react'
 import api from '../services/api'
+import { useOvergrowth } from '../context/OvergrowthContext'
 import Modal from '../components/Modal'
 import ConfirmModal from '../components/ConfirmModal'
 import LoadingSkeleton from '../components/LoadingSkeleton'
@@ -41,6 +42,8 @@ export default function ProjectDetailPage() {
   const [editEndDate, setEditEndDate] = useState('')
   const [editStatus, setEditStatus] = useState('active')
   const [submitting, setSubmitting] = useState(false)
+
+  useOvergrowth(loading ? null : tasks.length)
 
   const fetchProjectData = async () => {
     try {

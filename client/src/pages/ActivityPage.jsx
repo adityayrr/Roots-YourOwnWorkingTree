@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Clock } from 'lucide-react'
 import { useWorkspace } from '../context/WorkspaceContext'
+import { useOvergrowth } from '../context/OvergrowthContext'
 import api from '../services/api'
 import PixelAvatar from '../components/pixel/PixelAvatar'
 import LoadingSkeleton from '../components/LoadingSkeleton'
@@ -15,6 +16,8 @@ export default function ActivityPage() {
   const [activities, setActivities] = useState([])
   const [roleMap, setRoleMap] = useState({})
   const [loading, setLoading] = useState(true)
+
+  useOvergrowth(loading ? null : activities.length)
 
   const fetchActivities = async () => {
     if (!activeWorkspace?._id) {

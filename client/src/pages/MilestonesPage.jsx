@@ -10,6 +10,7 @@ import {
   Check,
 } from 'lucide-react'
 import { useWorkspace } from '../context/WorkspaceContext'
+import { useOvergrowth } from '../context/OvergrowthContext'
 import api from '../services/api'
 import Modal from '../components/Modal'
 import ConfirmModal from '../components/ConfirmModal'
@@ -37,6 +38,8 @@ export default function MilestonesPage() {
   const [description, setDescription] = useState('')
   const [dueDate, setDueDate] = useState('')
   const [submitting, setSubmitting] = useState(false)
+
+  useOvergrowth(loading ? null : milestones.length)
 
   const fetchProjects = async () => {
     if (!activeWorkspace?._id) {

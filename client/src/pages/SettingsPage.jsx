@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { User, Lock, Save, RefreshCw, Loader2, Shield } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { useOvergrowth } from '../context/OvergrowthContext'
 import api from '../services/api'
 import PixelAvatar from '../components/pixel/PixelAvatar'
 import { useToast } from '../components/Toast'
@@ -8,6 +9,8 @@ import { useToast } from '../components/Toast'
 export default function SettingsPage() {
   const { user, setUser } = useAuth()
   const { showToast } = useToast()
+
+  useOvergrowth(4)
 
   const [name, setName] = useState('')
   const [bio, setBio] = useState('')

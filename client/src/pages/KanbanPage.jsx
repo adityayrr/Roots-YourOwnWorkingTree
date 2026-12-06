@@ -20,6 +20,7 @@ import {
 import api from '../services/api'
 import { useAuth } from '../context/AuthContext'
 import { useWorkspace } from '../context/WorkspaceContext'
+import { useOvergrowth } from '../context/OvergrowthContext'
 import Modal from '../components/Modal'
 import ConfirmModal from '../components/ConfirmModal'
 import LoadingSkeleton from '../components/LoadingSkeleton'
@@ -101,6 +102,8 @@ export default function KanbanPage() {
   const [attachmentUrl, setAttachmentUrl] = useState('')
 
   const [draggedTaskId, setDraggedTaskId] = useState(null)
+
+  useOvergrowth(loading ? null : tasks.length)
 
   const columns = ['To Do', 'In Progress', 'Review', 'Done']
 

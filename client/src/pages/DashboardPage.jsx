@@ -11,6 +11,7 @@ import {
   Calendar as CalendarIcon,
 } from 'lucide-react'
 import { useWorkspace } from '../context/WorkspaceContext'
+import { useOvergrowth } from '../context/OvergrowthContext'
 import api from '../services/api'
 import LoadingSkeleton from '../components/LoadingSkeleton'
 import EmptyState from '../components/EmptyState'
@@ -25,6 +26,11 @@ export default function DashboardPage() {
   const [data, setData] = useState(null)
   const [roleMap, setRoleMap] = useState({})
   const [loading, setLoading] = useState(true)
+
+  const dashboardCount = loading
+    ? null
+    : Math.max(6, (data?.projects?.length || 0) + (data?.upcomingDeadlines?.length || 0))
+  useOvergrowth(dashboardCount)
 
   useEffect(() => {
     if (!activeWorkspace?._id) {

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Users, Copy, Check, Trash2 } from 'lucide-react'
 import { useWorkspace } from '../context/WorkspaceContext'
 import { useAuth } from '../context/AuthContext'
+import { useOvergrowth } from '../context/OvergrowthContext'
 import api from '../services/api'
 import PixelAvatar from '../components/pixel/PixelAvatar'
 import ConfirmModal from '../components/ConfirmModal'
@@ -23,6 +24,8 @@ export default function TeamPage() {
   const [copiedCode, setCopiedCode] = useState(false)
   const [memberToRemove, setMemberToRemove] = useState(null)
   const [removeModalOpen, setRemoveModalOpen] = useState(false)
+
+  useOvergrowth(loading ? null : members.length)
 
   const fetchMembers = async () => {
     if (!activeWorkspace?._id) {

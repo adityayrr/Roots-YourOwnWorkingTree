@@ -8,6 +8,7 @@ import {
   Info,
 } from 'lucide-react'
 import api from '../services/api'
+import { useOvergrowth } from '../context/OvergrowthContext'
 import LoadingSkeleton from '../components/LoadingSkeleton'
 import EmptyState from '../components/EmptyState'
 import { useToast } from '../components/Toast'
@@ -16,6 +17,8 @@ export default function NotificationsPage() {
   const [notifications, setNotifications] = useState([])
   const [loading, setLoading] = useState(true)
   const { showToast } = useToast()
+
+  useOvergrowth(loading ? null : notifications.length)
 
   const fetchNotifications = async () => {
     try {

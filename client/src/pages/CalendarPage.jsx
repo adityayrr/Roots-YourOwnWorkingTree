@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, CheckSquare, Flag } from 'lucide-react'
 import { useWorkspace } from '../context/WorkspaceContext'
+import { useOvergrowth } from '../context/OvergrowthContext'
 import api from '../services/api'
 import LoadingSkeleton from '../components/LoadingSkeleton'
 import EmptyState from '../components/EmptyState'
@@ -17,6 +18,8 @@ export default function CalendarPage() {
   const [milestones, setMilestones] = useState([])
   const [loading, setLoading] = useState(true)
   const [selectedDayEvents, setSelectedDayEvents] = useState(null)
+
+  useOvergrowth(6)
 
   const year = currentDate.getFullYear()
   const month = currentDate.getMonth()

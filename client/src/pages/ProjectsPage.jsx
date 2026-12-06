@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Plus, ArrowRight, Calendar, Loader2 } from 'lucide-react'
 import { useWorkspace } from '../context/WorkspaceContext'
+import { useOvergrowth } from '../context/OvergrowthContext'
 import api from '../services/api'
 import Modal from '../components/Modal'
 import LoadingSkeleton from '../components/LoadingSkeleton'
@@ -22,6 +23,8 @@ export default function ProjectsPage() {
   const [endDate, setEndDate] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const { showToast } = useToast()
+
+  useOvergrowth(loading ? null : projects.length)
 
   const fetchProjects = async () => {
     if (!activeWorkspace?._id) {

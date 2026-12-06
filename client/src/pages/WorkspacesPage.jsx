@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useWorkspace } from '../context/WorkspaceContext'
+import { useOvergrowth } from '../context/OvergrowthContext'
 import api from '../services/api'
 import Modal from '../components/Modal'
 import LoadingSkeleton from '../components/LoadingSkeleton'
@@ -91,6 +92,35 @@ function PixelMossCorner({ side = 'left' }) {
   )
 }
 
+function PixelKeySproutIcon() {
+  const pixels = [
+    [7, 1, 2, 1, '#1DB954'],
+    [5, 2, 2, 2, '#3D6E4B'],
+    [9, 2, 2, 2, '#2C5237'],
+    [7, 4, 2, 3, '#2C5237'],
+    [3, 7, 4, 4, '#1DB954'],
+    [4, 8, 2, 2, '#0A0D0B'],
+    [7, 8, 6, 2, '#8F9E94'],
+    [10, 10, 1, 2, '#8F9E94'],
+    [12, 10, 1, 2, '#8F9E94'],
+  ]
+
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 16 16"
+      shapeRendering="crispEdges"
+      className="shrink-0"
+      aria-hidden="true"
+    >
+      {pixels.map(([x, y, w, h, fill], idx) => (
+        <rect key={idx} x={x} y={y} width={w} height={h} fill={fill} />
+      ))}
+    </svg>
+  )
+}
+
 export default function WorkspacesPage() {
   const { user } = useAuth()
   const { activeWorkspace, setActiveWorkspace, workspaces, fetchWorkspaces } =
@@ -102,12 +132,16 @@ export default function WorkspacesPage() {
   const [name, setName] = useState('')
   const [description, setDescription] = useState('')
   const [inviteCode, setInviteCode] = useState('')
+  const [quickInviteCode, setQuickInviteCode] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [joiningQuick, setJoiningQuick] = useState(false)
   const [copiedCode, setCopiedCode] = useState(null)
   const { showToast } = useToast()
   const navigate = useNavigate()
 
   const currentUserId = user?._id || user?.id
+  const overgrowth = useOvergrowth(workspaces.length)
+  const currentLevel = overgrowth?.level || 'lush'
 
   useEffect(() => {
     fetchWorkspaces().finally(() => setLoading(false))
@@ -186,24 +220,43 @@ export default function WorkspacesPage() {
     }
   }
 
+  const joinByInviteCode = async (rawCode) => {
+    const cleaned = rawCode.trim().toUpperCase()
+    if (!cleaned) return false
+    const res = await api.post('/workspaces/join', { inviteCode: cleaned })
+    showToast('Joined workspace successfully')
+    await fetchWorkspaces()
+    setActiveWorkspace(res.data.workspace || res.data)
+    navigate('/dashboard')
+    return true
+  }
+
   const handleJoin = async (e) => {
     e.preventDefault()
     if (!inviteCode.trim()) return
     setSubmitting(true)
     try {
-      const res = await api.post('/workspaces/join', {
-        inviteCode: inviteCode.trim().toUpperCase(),
-      })
-      showToast('Joined workspace successfully')
+      await joinByInviteCode(inviteCode)
       setInviteCode('')
       setJoinModalOpen(false)
-      await fetchWorkspaces()
-      setActiveWorkspace(res.data.workspace || res.data)
-      navigate('/dashboard')
     } catch (err) {
       showToast(err.response?.data?.message || 'Invalid invite code', 'error')
     } finally {
       setSubmitting(false)
+    }
+  }
+
+  const handleQuickJoin = async (e) => {
+    e.preventDefault()
+    if (!quickInviteCode.trim()) return
+    setJoiningQuick(true)
+    try {
+      await joinByInviteCode(quickInviteCode)
+      setQuickInviteCode('')
+    } catch (err) {
+      showToast(err.response?.data?.message || 'Invalid invite code', 'error')
+    } finally {
+      setJoiningQuick(false)
     }
   }
 
@@ -384,6 +437,52 @@ export default function WorkspacesPage() {
           </button>
         </div>
       )}
+
+      <div className="bg-[#111513]/90 border border-[#222B25] rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+        <form
+          onSubmit={handleQuickJoin}
+          className="flex flex-wrap items-center gap-3 flex-1 min-w-[260px]"
+        >
+          <div className="flex items-center gap-2">
+            <PixelKeySproutIcon />
+            <span className="font-brand font-bold tracking-wide text-sm text-[#EAEFEA] uppercase">
+              HAVE AN INVITE CODE?
+            </span>
+          </div>
+          <div className="flex items-center gap-2 flex-1 max-w-xs">
+            <input
+              type="text"
+              value={quickInviteCode}
+              onChange={(e) => setQuickInviteCode(e.target.value.toUpperCase())}
+              placeholder="MOSS-492"
+              className="w-full bg-[#0C100E] border border-[#26322B] focus:border-[#1DB954] focus:outline-none rounded-lg px-3 py-1.5 text-xs font-mono uppercase tracking-widest text-[#EAEFEA] placeholder-[#8F9E94]/40 transition"
+            />
+            <button
+              type="submit"
+              disabled={joiningQuick || !quickInviteCode.trim()}
+              className="px-3.5 py-1.5 rounded-lg bg-[#1DB954] hover:bg-[#1ED760] disabled:opacity-50 text-[#0A0D0B] font-mono font-bold text-xs transition flex items-center gap-1.5 shrink-0"
+            >
+              {joiningQuick && <Loader2 className="w-3 h-3 animate-spin" />}
+              <span>Join</span>
+            </button>
+          </div>
+        </form>
+
+        <div className="flex flex-wrap items-center gap-2 font-mono text-[10px]">
+          <span className="px-2.5 py-1 rounded-full bg-[#161B18] border border-[#242E28] text-[#8F9E94]">
+            {workspaces.length} Workspace{workspaces.length !== 1 ? 's' : ''}
+          </span>
+          {activeWorkspace && (
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#161B18] border border-[#242E28] text-[#EAEFEA]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1DB954] animate-dot-pulse" />
+              <span className="truncate max-w-[140px]">{activeWorkspace.name}</span>
+            </span>
+          )}
+          <span className="px-2.5 py-1 rounded-full bg-[#1DB954]/10 border border-[#1DB954]/35 text-[#1DB954] uppercase tracking-wider font-semibold">
+            OVERGROWTH: {currentLevel.toUpperCase()}
+          </span>
+        </div>
+      </div>
 
       <Modal
         isOpen={createModalOpen}

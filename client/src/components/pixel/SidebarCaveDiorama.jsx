@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react'
+import { useWorkspace } from '../../context/WorkspaceContext'
 
 const CAVE_WALL_PIXELS = [
   [0, 0, 64, 46, '#0B0F0C'],
@@ -117,15 +118,23 @@ function renderPixels(pixels) {
   ))
 }
 
-export default function SidebarCaveDiorama({ onlineCount = 1, avgProgress = 0 }) {
+export default function SidebarCaveDiorama({
+  onlineCount = 1,
+  avgProgress = 0,
+  workspaceName = '',
+}) {
+  const { activeWorkspace } = useWorkspace() || {}
   const containerRef = useRef(null)
   const [statusIdx, setStatusIdx] = useState(0)
   const [bursts, setBursts] = useState([])
 
+  const resolvedName = workspaceName || activeWorkspace?.name
+  const workspaceLabel = resolvedName ? resolvedName.toUpperCase() : 'NO WORKSPACE'
+
   const statusLines = [
-    `CAVERN ONLINE • ${onlineCount} ACTIVE`,
-    'SPORE SYNC • NOMINAL',
+    `${workspaceLabel} ONLINE • ${onlineCount} ACTIVE`,
     `MOSS GROWTH • ${Math.round(avgProgress)}%`,
+    'SPORE SYNC • NOMINAL',
   ]
 
   const handleClick = (e) => {
@@ -246,15 +255,23 @@ export default function SidebarCaveDiorama({ onlineCount = 1, avgProgress = 0 })
       </div>
 
       <div className="relative z-10 mt-auto">
-        <div className="px-2.5 pb-1 text-[9px] font-mono text-[#8F9E94] tracking-wider uppercase truncate">
+        <div
+          title={statusLines[statusIdx]}
+          className="px-2.5 pb-1 text-[9px] font-mono text-[#8F9E94] tracking-wider uppercase truncate"
+        >
           {statusLines[statusIdx]}
         </div>
         <div className="bg-[#0B0F0C]/95 border-t border-[#1D2820] px-2.5 py-1.5 flex items-center justify-between gap-2 font-mono text-[10px]">
-          <div className="flex items-center gap-1.5 text-[#EAEFEA]">
+          <div className="flex items-center gap-1.5 text-[#EAEFEA] min-w-0">
             <span className="w-1.5 h-1.5 rounded-full bg-[#1DB954] animate-dot-pulse shrink-0" />
-            <span className="tracking-wider font-semibold">CAVERN</span>
+            <span
+              title={workspaceLabel}
+              className="tracking-wider font-semibold truncate max-w-[135px]"
+            >
+              {workspaceLabel}
+            </span>
           </div>
-          <span className="text-[#1DB954] font-medium">
+          <span className="text-[#1DB954] font-medium shrink-0">
             {onlineCount} online
           </span>
         </div>

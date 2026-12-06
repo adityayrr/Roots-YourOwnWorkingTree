@@ -18,6 +18,7 @@ import {
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useWorkspace } from '../context/WorkspaceContext'
+import { useOvergrowthState } from '../context/OvergrowthContext'
 import api from '../services/api'
 import PixelAvatar from './pixel/PixelAvatar'
 import SidebarCaveDiorama from './pixel/SidebarCaveDiorama'
@@ -26,6 +27,7 @@ import CaveVinesOverlay from './pixel/CaveVinesOverlay'
 export default function Layout() {
   const { user, logout } = useAuth()
   const { activeWorkspace, fetchWorkspaces } = useWorkspace()
+  const { level } = useOvergrowthState() || { level: 'trimmed' }
   const location = useLocation()
   const navigate = useNavigate()
   const [unreadCount, setUnreadCount] = useState(0)
@@ -250,6 +252,7 @@ export default function Layout() {
             <SidebarCaveDiorama
               onlineCount={onlineCount}
               avgProgress={avgProgress}
+              workspaceName={activeWorkspace?.name}
             />
           </div>
         </div>
@@ -335,12 +338,12 @@ export default function Layout() {
           </div>
         </header>
 
-        <main className="relative flex-1 p-4 md:p-6 overflow-y-auto">
-          <CaveVinesOverlay variant="header" />
-          <div className="relative z-10">
+        <div className="relative flex-1 overflow-hidden flex flex-col">
+          <CaveVinesOverlay variant="adaptive" level={level} />
+          <main className="relative z-10 flex-1 p-4 md:p-6 overflow-y-auto">
             <Outlet />
-          </div>
-        </main>
+          </main>
+        </div>
       </div>
     </div>
   )

@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import { WorkspaceProvider } from './context/WorkspaceContext'
+import { OvergrowthProvider } from './context/OvergrowthContext'
 import { ToastProvider } from './components/Toast'
 import PrivateRoute from './components/PrivateRoute'
 import Layout from './components/Layout'
@@ -27,8 +28,9 @@ export default function App() {
   return (
     <AuthProvider>
       <WorkspaceProvider>
-        <ToastProvider>
-          <Routes>
+        <OvergrowthProvider>
+          <ToastProvider>
+            <Routes>
             <Route path="/" element={<LandingPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
@@ -57,8 +59,9 @@ export default function App() {
             </Route>
 
             <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </ToastProvider>
+            </Routes>
+          </ToastProvider>
+        </OvergrowthProvider>
       </WorkspaceProvider>
     </AuthProvider>
   )
