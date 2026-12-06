@@ -8,7 +8,6 @@ ROOTS is a full-stack Project Management & Team Collaboration platform built aro
 | --- | --- |
 | **Live Web App (Vercel)** | [https://roots-collab.vercel.app](https://roots-collab.vercel.app) |
 | **Backend REST API (Render)** | [https://roots-api-jgji.onrender.com](https://roots-api-jgji.onrender.com) |
-| **Video Walkthrough** | `<PASTE_YOUR_PUBLIC_VIDEO_LINK_HERE>` |
 
 > **Note:** The backend is hosted on Render's free tier and may take 30–50 seconds to wake up on the very first request after 15 minutes of inactivity.
 
