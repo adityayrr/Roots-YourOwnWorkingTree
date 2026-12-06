@@ -2,7 +2,9 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { User, Mail, Lock, ArrowRight, Loader2 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
-import VineDecoration from '../components/VineDecoration'
+import { useWorkspace } from '../context/WorkspaceContext'
+import CaveVinesOverlay from '../components/pixel/CaveVinesOverlay'
+import MossTerrarium from '../components/pixel/MossTerrarium'
 
 export default function RegisterPage() {
   const [name, setName] = useState('')
@@ -13,6 +15,7 @@ export default function RegisterPage() {
   const [serverError, setServerError] = useState('')
   const [loading, setLoading] = useState(false)
   const { register } = useAuth()
+  const { fetchWorkspaces } = useWorkspace()
   const navigate = useNavigate()
 
   const validate = () => {
@@ -42,6 +45,7 @@ export default function RegisterPage() {
     setLoading(true)
     try {
       await register(name, email, password)
+      await fetchWorkspaces()
       navigate('/workspaces')
     } catch (err) {
       setServerError(
@@ -53,109 +57,111 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-canvas text-textPrimary flex flex-col items-center justify-center p-4">
-      <div className="relative w-full max-w-md bg-surface border border-border rounded-xl p-8 overflow-hidden shadow-2xl">
-        <div className="absolute top-0 left-0 right-0 h-3 overflow-hidden opacity-50">
-          <VineDecoration />
+    <div className="min-h-screen text-[#EAEFEA] flex flex-col items-center justify-center px-4 py-14 relative">
+      <CaveVinesOverlay variant="auth" />
+
+      <div className="bg-[#121614] border border-[#1DB954]/45 rounded-xl px-8 pt-10 pb-8 max-w-md w-full relative z-10">
+        <div className="-mt-16 mb-4 flex justify-center">
+          <MossTerrarium variant="emblem" />
         </div>
 
-        <div className="text-center mt-2 mb-6">
+        <div className="text-center mb-6">
           <Link to="/" className="inline-block group">
-            <h1 className="font-brand text-3xl font-bold tracking-widest text-accent group-hover:text-accentHover transition">
-              ROOTS
+            <h1 className="font-brand text-4xl tracking-[0.25em] text-[#1DB954] group-hover:text-[#1ED760] transition">
+              · ROOTS ·
             </h1>
           </Link>
-          <p className="font-mono text-xs text-textSecondary uppercase tracking-wider mt-2">
-            Create New Account
+          <p className="font-mono text-[11px] text-[#8F9E94] uppercase tracking-[0.2em] mt-2">
+            • CREATE CAVERN ACCOUNT
           </p>
         </div>
 
         {serverError && (
-          <div className="mb-4 p-3 rounded bg-priorityHigh/10 border border-priorityHigh/40 text-priorityHigh text-xs font-mono">
+          <div className="mb-4 p-3 rounded-lg bg-[#A85A4A]/15 border border-[#A85A4A]/50 text-[#E0917E] text-xs font-mono">
             {serverError}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-mono text-textSecondary uppercase tracking-wider mb-1.5">
+            <label className="block text-[11px] font-mono text-[#8F9E94] uppercase tracking-wider mb-1.5">
               Full Name
             </label>
             <div className="relative">
-              <User className="w-4 h-4 text-textSecondary absolute left-3 top-3" />
+              <User className="w-4 h-4 text-[#8F9E94] absolute left-3 top-2.5" />
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Aarav Sharma"
-                className="w-full bg-canvas border border-border rounded pl-9 pr-3 py-2 text-xs font-mono text-textPrimary placeholder-textSecondary/40 focus:border-accent focus:outline-none transition"
+                className="w-full bg-[#0C100E] border border-[#26322B] rounded-lg pl-9 pr-3 py-2 text-xs font-mono text-[#EAEFEA] placeholder-[#8F9E94]/40 focus:border-[#1DB954] focus:outline-none transition"
               />
             </div>
             {errors.name && (
-              <p className="text-[11px] font-mono text-priorityHigh mt-1">
+              <p className="text-[11px] font-mono text-[#E0917E] mt-1">
                 {errors.name}
               </p>
             )}
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-textSecondary uppercase tracking-wider mb-1.5">
+            <label className="block text-[11px] font-mono text-[#8F9E94] uppercase tracking-wider mb-1.5">
               Email Address
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-textSecondary absolute left-3 top-3" />
+              <Mail className="w-4 h-4 text-[#8F9E94] absolute left-3 top-2.5" />
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@domain.com"
-                className="w-full bg-canvas border border-border rounded pl-9 pr-3 py-2 text-xs font-mono text-textPrimary placeholder-textSecondary/40 focus:border-accent focus:outline-none transition"
+                className="w-full bg-[#0C100E] border border-[#26322B] rounded-lg pl-9 pr-3 py-2 text-xs font-mono text-[#EAEFEA] placeholder-[#8F9E94]/40 focus:border-[#1DB954] focus:outline-none transition"
               />
             </div>
             {errors.email && (
-              <p className="text-[11px] font-mono text-priorityHigh mt-1">
+              <p className="text-[11px] font-mono text-[#E0917E] mt-1">
                 {errors.email}
               </p>
             )}
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-textSecondary uppercase tracking-wider mb-1.5">
+            <label className="block text-[11px] font-mono text-[#8F9E94] uppercase tracking-wider mb-1.5">
               Password
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-textSecondary absolute left-3 top-3" />
+              <Lock className="w-4 h-4 text-[#8F9E94] absolute left-3 top-2.5" />
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="At least 6 characters"
-                className="w-full bg-canvas border border-border rounded pl-9 pr-3 py-2 text-xs font-mono text-textPrimary placeholder-textSecondary/40 focus:border-accent focus:outline-none transition"
+                className="w-full bg-[#0C100E] border border-[#26322B] rounded-lg pl-9 pr-3 py-2 text-xs font-mono text-[#EAEFEA] placeholder-[#8F9E94]/40 focus:border-[#1DB954] focus:outline-none transition"
               />
             </div>
             {errors.password && (
-              <p className="text-[11px] font-mono text-priorityHigh mt-1">
+              <p className="text-[11px] font-mono text-[#E0917E] mt-1">
                 {errors.password}
               </p>
             )}
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-textSecondary uppercase tracking-wider mb-1.5">
+            <label className="block text-[11px] font-mono text-[#8F9E94] uppercase tracking-wider mb-1.5">
               Confirm Password
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-textSecondary absolute left-3 top-3" />
+              <Lock className="w-4 h-4 text-[#8F9E94] absolute left-3 top-2.5" />
               <input
                 type="password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Repeat password"
-                className="w-full bg-canvas border border-border rounded pl-9 pr-3 py-2 text-xs font-mono text-textPrimary placeholder-textSecondary/40 focus:border-accent focus:outline-none transition"
+                className="w-full bg-[#0C100E] border border-[#26322B] rounded-lg pl-9 pr-3 py-2 text-xs font-mono text-[#EAEFEA] placeholder-[#8F9E94]/40 focus:border-[#1DB954] focus:outline-none transition"
               />
             </div>
             {errors.confirmPassword && (
-              <p className="text-[11px] font-mono text-priorityHigh mt-1">
+              <p className="text-[11px] font-mono text-[#E0917E] mt-1">
                 {errors.confirmPassword}
               </p>
             )}
@@ -164,7 +170,7 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-accent hover:bg-accentHover disabled:opacity-50 text-canvas font-mono font-bold text-xs py-2.5 rounded transition flex items-center justify-center gap-2 mt-4"
+            className="w-full bg-[#1DB954] hover:bg-[#1ED760] disabled:opacity-50 text-[#0A0D0B] font-mono font-bold text-xs py-2.5 rounded-lg transition flex items-center justify-center gap-2 mt-4"
           >
             {loading ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -177,9 +183,9 @@ export default function RegisterPage() {
           </button>
         </form>
 
-        <div className="mt-6 text-center font-mono text-xs text-textSecondary">
+        <div className="mt-6 text-center font-mono text-xs text-[#8F9E94]">
           Already have an account?{' '}
-          <Link to="/login" className="text-accent hover:underline">
+          <Link to="/login" className="text-[#1DB954] hover:underline font-medium">
             Sign in
           </Link>
         </div>

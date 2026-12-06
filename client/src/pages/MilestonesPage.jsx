@@ -1,9 +1,8 @@
 import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import {
-  Flag,
   Plus,
   Calendar,
-  CheckCircle2,
   Circle,
   Edit3,
   Trash2,
@@ -16,11 +15,12 @@ import Modal from '../components/Modal'
 import ConfirmModal from '../components/ConfirmModal'
 import LoadingSkeleton from '../components/LoadingSkeleton'
 import EmptyState from '../components/EmptyState'
-import XPBar from '../components/XPBar'
+import XpProgressBar from '../components/pixel/XpProgressBar'
 import { useToast } from '../components/Toast'
 
 export default function MilestonesPage() {
   const { activeWorkspace } = useWorkspace()
+  const navigate = useNavigate()
   const { showToast } = useToast()
 
   const [projects, setProjects] = useState([])
@@ -39,7 +39,10 @@ export default function MilestonesPage() {
   const [submitting, setSubmitting] = useState(false)
 
   const fetchProjects = async () => {
-    if (!activeWorkspace?._id) return
+    if (!activeWorkspace?._id) {
+      setLoading(false)
+      return
+    }
     try {
       const res = await api.get(`/projects/workspace/${activeWorkspace._id}`)
       setProjects(res.data)
@@ -167,20 +170,20 @@ export default function MilestonesPage() {
       <EmptyState
         title="No Workspace Selected"
         description="Select a workspace to track chamber milestones."
-        actionText="View Workspaces"
-        onAction={() => (window.location.href = '/workspaces')}
+        actionLabel="View Workspaces"
+        onAction={() => navigate('/workspaces')}
       />
     )
   }
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#242E28]">
         <div>
-          <h1 className="font-brand text-2xl font-bold tracking-wider text-textPrimary">
+          <h1 className="font-brand text-2xl font-bold tracking-wider uppercase text-[#EAEFEA]">
             MILESTONES & RELEASES
           </h1>
-          <p className="font-mono text-xs text-textSecondary mt-1">
+          <p className="font-mono text-xs text-[#8F9E94] mt-1">
             Track key project release targets along the subterranean timeline
           </p>
         </div>
@@ -189,7 +192,7 @@ export default function MilestonesPage() {
           <select
             value={selectedProjectId}
             onChange={(e) => setSelectedProjectId(e.target.value)}
-            className="bg-surface border border-border rounded px-3 py-2 text-xs font-mono text-textPrimary focus:border-accent focus:outline-none"
+            className="bg-[#121614] border border-[#242E28] rounded-lg px-3 py-2 text-xs font-mono text-[#EAEFEA] focus:border-[#1DB954] focus:outline-none"
           >
             {projects.map((p) => (
               <option key={p._id} value={p._id}>
@@ -206,7 +209,7 @@ export default function MilestonesPage() {
               setCreateModalOpen(true)
             }}
             disabled={!selectedProjectId}
-            className="px-3.5 py-2 rounded bg-accent hover:bg-accentHover disabled:opacity-50 text-canvas font-mono font-bold text-xs transition flex items-center gap-2 shadow-sm shrink-0"
+            className="px-3.5 py-2 rounded-lg bg-[#1DB954] hover:bg-[#1ED760] disabled:opacity-50 text-[#0A0D0B] font-mono font-bold text-xs transition flex items-center gap-2 shrink-0"
           >
             <Plus className="w-4 h-4" />
             <span>New Milestone</span>
@@ -215,28 +218,24 @@ export default function MilestonesPage() {
       </div>
 
       {totalCount > 0 && (
-        <div className="p-4 rounded-xl bg-surface border border-border space-y-2">
+        <div className="p-4 rounded-xl bg-[#121614] border border-[#242E28] space-y-2.5">
           <div className="flex items-center justify-between text-xs font-mono">
-            <span className="text-textSecondary">
-              Target Completion Progress:
-            </span>
-            <span className="text-accent font-bold">
+            <span className="text-[#8F9E94]">Target Completion Progress:</span>
+            <span className="text-[#1DB954] font-bold">
               {completedCount} / {totalCount} completed
             </span>
           </div>
-          <XPBar percentage={completionPercentage} />
+          <XpProgressBar percentage={completionPercentage} />
         </div>
       )}
 
       {loading ? (
-        <div className="space-y-4">
-          <LoadingSkeleton count={3} />
-        </div>
+        <LoadingSkeleton count={3} />
       ) : milestones.length === 0 ? (
         <EmptyState
           title="No Milestones Defined"
           description="Create key target dates for this project to visualize progress along the release timeline."
-          actionText="Create First Milestone"
+          actionLabel="Create First Milestone"
           onAction={() => {
             setTitle('')
             setDescription('')
@@ -245,50 +244,46 @@ export default function MilestonesPage() {
           }}
         />
       ) : (
-        <div className="relative pl-6 sm:pl-8 space-y-6 before:absolute before:left-3 sm:before:left-4 before:top-3 before:bottom-3 before:w-0.5 before:bg-border">
+        <div className="relative pl-8 sm:pl-10 space-y-6 before:absolute before:left-3 sm:before:left-4 before:top-3 before:bottom-3 before:w-[2px] before:bg-[#2C5237]">
           {milestones.map((m) => (
             <div key={m._id} className="relative group">
               <button
                 onClick={() => handleToggleCompleted(m)}
-                className={`absolute -left-6 sm:-left-8 top-1 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors bg-canvas ${
+                className={`absolute -left-8 sm:-left-10 top-4 w-7 h-7 rounded-full border-2 flex items-center justify-center transition-colors ${
                   m.isCompleted
-                    ? 'border-accent text-accent'
-                    : 'border-border text-textSecondary hover:border-accent'
+                    ? 'bg-[#1DB954] border-[#1DB954] text-[#0A0D0B]'
+                    : 'bg-[#121614] border-[#2C5237] text-[#8F9E94] hover:border-[#1DB954]'
                 }`}
-                title={
-                  m.isCompleted
-                    ? 'Mark as pending'
-                    : 'Mark as completed'
-                }
+                title={m.isCompleted ? 'Mark as pending' : 'Mark as completed'}
               >
                 {m.isCompleted ? (
-                  <Check className="w-3.5 h-3.5" />
+                  <Check className="w-3.5 h-3.5 stroke-[3]" />
                 ) : (
-                  <Circle className="w-2.5 h-2.5 text-transparent group-hover:text-border" />
+                  <Circle className="w-2.5 h-2.5" />
                 )}
               </button>
 
-              <div className="p-4 rounded-lg bg-surface border border-border hover:border-accent/40 transition space-y-2">
+              <div className="p-5 rounded-xl bg-[#161B18] border border-[#242E28] hover:border-[#1DB954]/45 transition space-y-3">
                 <div className="flex items-start justify-between gap-4">
-                  <div className="flex-1">
+                  <div className="flex-1 min-w-0">
                     <h3
-                      className={`font-brand text-lg tracking-wide transition ${
+                      className={`font-brand text-lg tracking-wider uppercase transition ${
                         m.isCompleted
-                          ? 'text-accent line-through opacity-80'
-                          : 'text-textPrimary'
+                          ? 'text-[#1DB954]'
+                          : 'text-[#EAEFEA]'
                       }`}
                     >
                       {m.title}
                     </h3>
-                    <p className="font-mono text-xs text-textSecondary mt-1 leading-relaxed">
+                    <p className="font-mono text-xs text-[#8F9E94] mt-1 leading-relaxed">
                       {m.description || 'No description added.'}
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5 shrink-0">
                     <button
                       onClick={() => handleOpenEdit(m)}
-                      className="p-1.5 rounded hover:bg-surfaceLight text-textSecondary hover:text-textPrimary transition"
+                      className="p-1.5 rounded-lg bg-[#121614] border border-[#242E28] text-[#8F9E94] hover:text-[#EAEFEA] hover:border-[#1DB954]/45 transition"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
                     </button>
@@ -297,16 +292,22 @@ export default function MilestonesPage() {
                         setSelectedMilestone(m)
                         setDeleteModalOpen(true)
                       }}
-                      className="p-1.5 rounded hover:bg-surfaceLight text-textSecondary hover:text-priorityHigh transition"
+                      className="p-1.5 rounded-lg bg-[#121614] border border-[#242E28] text-[#8F9E94] hover:text-[#E0917E] hover:border-[#A85A4A]/50 transition"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-border flex items-center justify-between font-mono text-xs text-textSecondary">
+                <XpProgressBar
+                  percentage={m.isCompleted ? 100 : 0}
+                  label={m.isCompleted ? '100% COMPLETE' : '0% COMPLETE'}
+                  inline={true}
+                />
+
+                <div className="pt-3 border-t border-[#242E28] flex items-center justify-between font-mono text-xs text-[#8F9E94]">
                   <div className="flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-accent" />
+                    <Calendar className="w-3.5 h-3.5 text-[#1DB954]" />
                     <span>
                       {m.dueDate
                         ? new Date(m.dueDate).toLocaleDateString()
@@ -315,10 +316,10 @@ export default function MilestonesPage() {
                   </div>
 
                   <span
-                    className={`text-[10px] uppercase px-2 py-0.5 rounded border ${
+                    className={`text-[10px] uppercase px-2.5 py-0.5 rounded-full border font-semibold ${
                       m.isCompleted
-                        ? 'border-accent text-accent bg-accent/10'
-                        : 'border-border text-textSecondary'
+                        ? 'border-[#1DB954]/50 text-[#1DB954] bg-[#1DB954]/15'
+                        : 'border-[#242E28] text-[#8F9E94] bg-[#121614]'
                     }`}
                   >
                     {m.isCompleted ? 'Completed' : 'In Progress'}
@@ -337,7 +338,7 @@ export default function MilestonesPage() {
       >
         <form onSubmit={handleCreate} className="space-y-4 font-mono text-xs">
           <div>
-            <label className="block text-textSecondary uppercase tracking-wider mb-1.5">
+            <label className="block text-[11px] text-[#8F9E94] uppercase tracking-wider mb-1.5">
               Title
             </label>
             <input
@@ -346,12 +347,12 @@ export default function MilestonesPage() {
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Beta Chamber Launch"
               required
-              className="w-full bg-canvas border border-border rounded px-3 py-2 text-textPrimary focus:border-accent focus:outline-none transition"
+              className="w-full bg-[#0C100E] border border-[#26322B] rounded-lg px-3 py-2 text-[#EAEFEA] focus:border-[#1DB954] focus:outline-none transition"
             />
           </div>
 
           <div>
-            <label className="block text-textSecondary uppercase tracking-wider mb-1.5">
+            <label className="block text-[11px] text-[#8F9E94] uppercase tracking-wider mb-1.5">
               Description
             </label>
             <textarea
@@ -359,19 +360,19 @@ export default function MilestonesPage() {
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Milestone goals and deliverables..."
               rows={3}
-              className="w-full bg-canvas border border-border rounded px-3 py-2 text-textPrimary focus:border-accent focus:outline-none transition resize-none"
+              className="w-full bg-[#0C100E] border border-[#26322B] rounded-lg px-3 py-2 text-[#EAEFEA] focus:border-[#1DB954] focus:outline-none transition resize-none"
             />
           </div>
 
           <div>
-            <label className="block text-textSecondary uppercase tracking-wider mb-1.5">
+            <label className="block text-[11px] text-[#8F9E94] uppercase tracking-wider mb-1.5">
               Target Due Date
             </label>
             <input
               type="date"
               value={dueDate}
               onChange={(e) => setDueDate(e.target.value)}
-              className="w-full bg-canvas border border-border rounded px-3 py-2 text-textPrimary focus:border-accent focus:outline-none transition"
+              className="w-full bg-[#0C100E] border border-[#26322B] rounded-lg px-3 py-2 text-[#EAEFEA] focus:border-[#1DB954] focus:outline-none transition"
             />
           </div>
 
@@ -379,14 +380,14 @@ export default function MilestonesPage() {
             <button
               type="button"
               onClick={() => setCreateModalOpen(false)}
-              className="px-4 py-2 rounded border border-border text-textSecondary hover:text-textPrimary transition"
+              className="px-4 py-2 rounded-lg bg-[#161B18] border border-[#242E28] text-[#8F9E94] hover:text-[#EAEFEA] transition"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="px-4 py-2 rounded bg-accent hover:bg-accentHover text-canvas font-bold transition flex items-center gap-2"
+              className="px-4 py-2 rounded-lg bg-[#1DB954] hover:bg-[#1ED760] text-[#0A0D0B] font-bold transition flex items-center gap-2"
             >
               {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
               <span>Create Milestone</span>
@@ -402,7 +403,7 @@ export default function MilestonesPage() {
       >
         <form onSubmit={handleUpdate} className="space-y-4 font-mono text-xs">
           <div>
-            <label className="block text-textSecondary uppercase tracking-wider mb-1.5">
+            <label className="block text-[11px] text-[#8F9E94] uppercase tracking-wider mb-1.5">
               Title
             </label>
             <input
@@ -410,31 +411,31 @@ export default function MilestonesPage() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               required
-              className="w-full bg-canvas border border-border rounded px-3 py-2 text-textPrimary focus:border-accent focus:outline-none transition"
+              className="w-full bg-[#0C100E] border border-[#26322B] rounded-lg px-3 py-2 text-[#EAEFEA] focus:border-[#1DB954] focus:outline-none transition"
             />
           </div>
 
           <div>
-            <label className="block text-textSecondary uppercase tracking-wider mb-1.5">
+            <label className="block text-[11px] text-[#8F9E94] uppercase tracking-wider mb-1.5">
               Description
             </label>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               rows={3}
-              className="w-full bg-canvas border border-border rounded px-3 py-2 text-textPrimary focus:border-accent focus:outline-none transition resize-none"
+              className="w-full bg-[#0C100E] border border-[#26322B] rounded-lg px-3 py-2 text-[#EAEFEA] focus:border-[#1DB954] focus:outline-none transition resize-none"
             />
           </div>
 
           <div>
-            <label className="block text-textSecondary uppercase tracking-wider mb-1.5">
+            <label className="block text-[11px] text-[#8F9E94] uppercase tracking-wider mb-1.5">
               Target Due Date
             </label>
             <input
               type="date"
               value={dueDate}
               onChange={(e) => setDueDate(e.target.value)}
-              className="w-full bg-canvas border border-border rounded px-3 py-2 text-textPrimary focus:border-accent focus:outline-none transition"
+              className="w-full bg-[#0C100E] border border-[#26322B] rounded-lg px-3 py-2 text-[#EAEFEA] focus:border-[#1DB954] focus:outline-none transition"
             />
           </div>
 
@@ -442,14 +443,14 @@ export default function MilestonesPage() {
             <button
               type="button"
               onClick={() => setEditModalOpen(false)}
-              className="px-4 py-2 rounded border border-border text-textSecondary hover:text-textPrimary transition"
+              className="px-4 py-2 rounded-lg bg-[#161B18] border border-[#242E28] text-[#8F9E94] hover:text-[#EAEFEA] transition"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="px-4 py-2 rounded bg-accent hover:bg-accentHover text-canvas font-bold transition flex items-center gap-2"
+              className="px-4 py-2 rounded-lg bg-[#1DB954] hover:bg-[#1ED760] text-[#0A0D0B] font-bold transition flex items-center gap-2"
             >
               {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
               <span>Save Milestone</span>

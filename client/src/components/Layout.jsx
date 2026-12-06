@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, Outlet } from 'react-router-dom'
 import {
   LayoutDashboard,
   FolderKanban,
+  Kanban,
   Flag,
   Calendar,
   Users,
@@ -18,18 +19,26 @@ import {
 import { useAuth } from '../context/AuthContext'
 import { useWorkspace } from '../context/WorkspaceContext'
 import api from '../services/api'
-import PixelAvatar from './PixelAvatar'
-import Terrarium from './Terrarium'
-import VineDecoration from './VineDecoration'
+import PixelAvatar from './pixel/PixelAvatar'
+import MossTerrarium from './pixel/MossTerrarium'
+import CaveVinesOverlay from './pixel/CaveVinesOverlay'
 
 export default function Layout() {
   const { user, logout } = useAuth()
-  const { activeWorkspace } = useWorkspace()
+  const { activeWorkspace, fetchWorkspaces } = useWorkspace()
   const location = useLocation()
   const navigate = useNavigate()
   const [unreadCount, setUnreadCount] = useState(0)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [onlineCount, setOnlineCount] = useState(3)
+  const [onlineCount, setOnlineCount] = useState(1)
+  const [currentRole, setCurrentRole] = useState('')
+  const [firstProjectId, setFirstProjectId] = useState(null)
+
+  useEffect(() => {
+    if (!activeWorkspace) {
+      fetchWorkspaces()
+    }
+  }, [])
 
   useEffect(() => {
     let isMounted = true
@@ -52,12 +61,52 @@ export default function Layout() {
     }
   }, [location.pathname])
 
+  useEffect(() => {
+    let isMounted = true
+    if (!activeWorkspace?._id) {
+      setOnlineCount(1)
+      setFirstProjectId(null)
+      return
+    }
+
+    const loadWorkspaceMeta = async () => {
+      try {
+        const [memRes, projRes] = await Promise.all([
+          api.get(`/workspaces/${activeWorkspace._id}/members`),
+          api.get(`/projects/workspace/${activeWorkspace._id}`),
+        ])
+        if (!isMounted) return
+        const members = memRes.data || []
+        setOnlineCount(members.length || 1)
+        const uid = user?._id || user?.id
+        const me = members.find((m) => (m.userId?._id || m.userId) === uid)
+        setCurrentRole(me?.role || '')
+        const projects = projRes.data || []
+        setFirstProjectId(projects.length > 0 ? projects[0]._id : null)
+      } catch (err) {
+        if (isMounted) {
+          setOnlineCount(1)
+          setFirstProjectId(null)
+        }
+      }
+    }
+
+    loadWorkspaceMeta()
+    return () => {
+      isMounted = false
+    }
+  }, [activeWorkspace?._id, user?._id, user?.id])
+
+  const boardPath = firstProjectId ? `/projects/${firstProjectId}/board` : '/projects'
+
   const navItems = [
+    { label: 'Workspace', path: '/workspaces', icon: Layers },
     { label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
     { label: 'Projects', path: '/projects', icon: FolderKanban },
+    { label: 'Kanban Board', path: boardPath, icon: Kanban, matchBoard: true },
     { label: 'Milestones', path: '/milestones', icon: Flag },
     { label: 'Calendar', path: '/calendar', icon: Calendar },
-    { label: 'Team', path: '/team', icon: Users },
+    { label: 'Team Members', path: '/team', icon: Users },
     { label: 'Activity', path: '/activity', icon: Activity },
     {
       label: 'Notifications',
@@ -68,83 +117,116 @@ export default function Layout() {
     { label: 'Settings', path: '/settings', icon: Settings },
   ]
 
+  const isNavItemActive = (item) => {
+    if (item.matchBoard) {
+      return /^\/projects\/[^/]+\/board/.test(location.pathname)
+    }
+    if (item.path === '/projects') {
+      return (
+        location.pathname === '/projects' ||
+        (/^\/projects\/[^/]+$/.test(location.pathname) &&
+          !location.pathname.endsWith('/board'))
+      )
+    }
+    return (
+      location.pathname === item.path ||
+      (item.path !== '/dashboard' &&
+        item.path !== '/workspaces' &&
+        location.pathname.startsWith(item.path))
+    )
+  }
+
+  const activeLabel =
+    navItems.find((item) => isNavItemActive(item))?.label || 'Workspace'
+
   const handleLogout = () => {
     logout()
     navigate('/login')
   }
 
   return (
-    <div className="min-h-screen bg-canvas text-textPrimary flex flex-col md:flex-row">
+    <div className="min-h-screen text-[#EAEFEA] flex flex-col md:flex-row">
+      {mobileMenuOpen && (
+        <div
+          className="fixed inset-0 bg-black/70 z-30 md:hidden"
+          onClick={() => setMobileMenuOpen(false)}
+        />
+      )}
+
       <aside
-        className={`fixed md:sticky top-0 z-40 h-screen w-64 bg-surface border-r border-border flex flex-col justify-between transition-transform duration-200 ${
+        className={`fixed md:sticky top-0 z-40 h-screen w-64 bg-[#111513] border-r border-[#222B25] flex flex-col justify-between transition-transform duration-200 ${
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
         }`}
       >
         <div className="flex flex-col flex-1 overflow-y-auto">
-          <div className="p-5 border-b border-border flex items-center justify-between">
+          <div className="px-5 py-4 border-b border-[#222B25] flex items-center justify-between">
             <Link to="/dashboard" className="flex items-center gap-2 group">
-              <span className="font-brand text-2xl tracking-widest text-accent font-bold group-hover:text-accentHover transition">
-                ROOTS
-              </span>
-              <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-surfaceLight border border-border text-textSecondary">
-                v1.0
+              <span className="font-brand text-xl tracking-[0.22em] text-[#1DB954] group-hover:text-[#1ED760] transition">
+                · ROOTS ·
               </span>
             </Link>
             <button
               onClick={() => setMobileMenuOpen(false)}
-              className="md:hidden text-textSecondary hover:text-textPrimary"
+              className="md:hidden text-[#8F9E94] hover:text-[#EAEFEA]"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          <div className="p-3 mx-3 my-3 bg-surfaceLight rounded-lg border border-border">
-            <div className="text-[10px] uppercase tracking-wider text-textSecondary font-mono mb-1">
-              Active Workspace
-            </div>
-            <div className="flex items-center justify-between">
-              <div className="font-medium text-sm text-textPrimary truncate mr-2">
-                {activeWorkspace?.name || 'No Workspace'}
+          <div className="px-3 pt-3 pb-2">
+            <Link
+              to="/workspaces"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block p-3 bg-[#161B18] rounded-xl border border-[#242E28] hover:border-[#1DB954]/45 transition group"
+            >
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-[10px] uppercase tracking-wider text-[#8F9E94] font-mono">
+                  Active Workspace
+                </span>
+                <Layers className="w-3.5 h-3.5 text-[#1DB954]" />
               </div>
-              <Link
-                to="/workspaces"
-                className="text-textSecondary hover:text-accent transition p-1"
-                title="Switch Workspace"
-              >
-                <Layers className="w-4 h-4" />
-              </Link>
-            </div>
-            {activeWorkspace?.inviteCode && (
-              <div className="text-[11px] font-mono text-textSecondary mt-1">
-                Code: <span className="text-accent">{activeWorkspace.inviteCode}</span>
+              <div className="font-brand text-sm tracking-wide text-[#EAEFEA] group-hover:text-[#1DB954] truncate transition">
+                {activeWorkspace?.name || 'Select Workspace'}
               </div>
-            )}
+              {activeWorkspace?.inviteCode && (
+                <div className="text-[10px] font-mono text-[#8F9E94] mt-1">
+                  CODE:{' '}
+                  <span className="text-[#1DB954] font-semibold">
+                    {activeWorkspace.inviteCode}
+                  </span>
+                </div>
+              )}
+            </Link>
           </div>
 
-          <nav className="px-3 space-y-1">
+          <nav className="px-3 py-2 space-y-1">
             {navItems.map((item) => {
               const Icon = item.icon
-              const isActive =
-                location.pathname === item.path ||
-                (item.path !== '/dashboard' &&
-                  location.pathname.startsWith(item.path))
+              const active = isNavItemActive(item)
               return (
                 <Link
-                  key={item.path}
+                  key={item.label}
                   to={item.path}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center justify-between px-3 py-2 rounded text-xs font-mono transition ${
-                    isActive
-                      ? 'bg-accent/10 text-accent font-medium border-l-2 border-accent'
-                      : 'text-textSecondary hover:text-textPrimary hover:bg-surfaceLight'
+                  className={`relative flex items-center justify-between px-3 py-2 rounded-lg text-xs font-mono transition border ${
+                    active
+                      ? 'bg-[#1DB954]/15 border-[#1DB954]/45 text-[#EAEFEA] font-medium'
+                      : 'border-transparent text-[#8F9E94] hover:text-[#EAEFEA] hover:bg-[#161B18]'
                   }`}
                 >
-                  <div className="flex items-center gap-3">
-                    <Icon className="w-4 h-4" />
+                  {active && (
+                    <span className="absolute left-0 top-1.5 bottom-1.5 w-1 bg-[#1DB954] rounded-r" />
+                  )}
+                  <div className="flex items-center gap-3 pl-1">
+                    <Icon
+                      className={`w-4 h-4 ${
+                        active ? 'text-[#1DB954]' : 'text-[#8F9E94]'
+                      }`}
+                    />
                     <span>{item.label}</span>
                   </div>
                   {item.badge && (
-                    <span className="bg-accent text-canvas text-[10px] font-bold px-1.5 py-0.2 rounded-full">
+                    <span className="bg-[#1DB954] text-[#0A0D0B] text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none">
                       {item.badge}
                     </span>
                   )}
@@ -154,19 +236,33 @@ export default function Layout() {
           </nav>
         </div>
 
-        <div className="p-3 border-t border-border flex flex-col gap-3">
-          <Terrarium memberCount={onlineCount} />
-          <div className="flex items-center justify-between px-2 pt-1">
+        <div className="p-3 border-t border-[#222B25] flex flex-col gap-3">
+          <MossTerrarium variant="sidebar" onlineCount={onlineCount} />
+          <div className="flex items-center justify-between px-2 py-1 rounded-lg bg-[#161B18] border border-[#242E28]">
             <Link
               to="/settings"
-              className="flex items-center gap-2 text-xs text-textSecondary hover:text-textPrimary transition"
+              className="flex items-center gap-2.5 text-xs text-[#EAEFEA] hover:text-[#1DB954] transition min-w-0"
             >
-              <PixelAvatar seed={user?.avatarSeed || 'roots'} size={28} online={true} />
-              <span className="truncate max-w-[100px]">{user?.name || 'Account'}</span>
+              <PixelAvatar
+                seed={user?.avatarSeed || user?.name || 'roots'}
+                role={currentRole}
+                size={28}
+                showOnlineDot={true}
+              />
+              <div className="min-w-0">
+                <div className="truncate font-mono text-xs font-medium">
+                  {user?.name || 'Account'}
+                </div>
+                {currentRole && (
+                  <div className="text-[10px] font-mono text-[#8F9E94] uppercase">
+                    {currentRole}
+                  </div>
+                )}
+              </div>
             </Link>
             <button
               onClick={handleLogout}
-              className="text-textSecondary hover:text-priorityHigh transition p-1.5 rounded"
+              className="text-[#8F9E94] hover:text-[#E0917E] transition p-1.5 rounded hover:bg-[#121614] shrink-0"
               title="Sign Out"
             >
               <LogOut className="w-4 h-4" />
@@ -176,52 +272,53 @@ export default function Layout() {
       </aside>
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="relative h-14 bg-surface border-b border-border px-4 md:px-6 flex items-center justify-between">
-          <div className="absolute top-0 left-0 right-0 h-2 overflow-hidden pointer-events-none opacity-40">
-            <VineDecoration />
-          </div>
-          <div className="flex items-center gap-3">
+        <header className="relative h-14 bg-[#111513] border-b border-[#222B25] px-4 md:px-6 flex items-center justify-between">
+          <CaveVinesOverlay
+            variant="header"
+            className="absolute top-0 left-0 right-0 z-0 opacity-85"
+          />
+
+          <div className="relative z-10 flex items-center gap-3">
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="md:hidden text-textSecondary hover:text-textPrimary"
+              className="md:hidden text-[#8F9E94] hover:text-[#EAEFEA]"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <span className="text-xs font-mono uppercase tracking-wider text-textSecondary flex items-center gap-1.5">
+            <div className="text-xs font-mono uppercase tracking-wider text-[#8F9E94] flex items-center gap-1.5">
+              <span className="text-[#1DB954]">•</span>
               <span>ROOTS</span>
               <ChevronRight className="w-3 h-3" />
-              <span className="text-textPrimary font-semibold">
-                {navItems.find(
-                  (n) =>
-                    location.pathname === n.path ||
-                    (n.path !== '/dashboard' &&
-                      location.pathname.startsWith(n.path))
-                )?.label || 'Workspace'}
-              </span>
-            </span>
+              <span className="text-[#EAEFEA] font-semibold">{activeLabel}</span>
+            </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="relative z-10 flex items-center gap-3">
             <Link
               to="/workspaces"
-              className="hidden sm:flex items-center gap-1.5 text-xs font-mono text-textSecondary hover:text-textPrimary px-2.5 py-1 rounded bg-surfaceLight border border-border hover:border-accent transition"
+              className="hidden sm:flex items-center gap-1.5 text-xs font-mono text-[#8F9E94] hover:text-[#EAEFEA] px-2.5 py-1 rounded-lg bg-[#161B18] border border-[#242E28] hover:border-[#1DB954]/50 transition"
             >
-              <Layers className="w-3.5 h-3.5 text-accent" />
+              <Layers className="w-3.5 h-3.5 text-[#1DB954]" />
               <span>{activeWorkspace?.name || 'Workspaces'}</span>
             </Link>
 
             <Link
               to="/notifications"
-              className="relative p-1.5 rounded text-textSecondary hover:text-textPrimary hover:bg-surfaceLight transition"
+              className="relative p-1.5 rounded-lg text-[#8F9E94] hover:text-[#EAEFEA] bg-[#161B18] border border-[#242E28] hover:border-[#1DB954]/50 transition"
             >
               <Bell className="w-4 h-4" />
               {unreadCount > 0 && (
-                <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-accent" />
+                <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#1DB954] border-2 border-[#111513]" />
               )}
             </Link>
 
-            <Link to="/settings" className="flex items-center gap-2">
-              <PixelAvatar seed={user?.avatarSeed || 'user'} size={28} online={true} />
+            <Link to="/settings" className="flex items-center">
+              <PixelAvatar
+                seed={user?.avatarSeed || user?.name || 'user'}
+                role={currentRole}
+                size={30}
+                showOnlineDot={true}
+              />
             </Link>
           </div>
         </header>

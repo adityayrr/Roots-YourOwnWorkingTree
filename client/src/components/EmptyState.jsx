@@ -1,19 +1,34 @@
-export default function EmptyState({ icon: Icon, title, description, actionLabel, onAction }) {
+import { FolderOpen } from 'lucide-react'
+
+export default function EmptyState({
+  icon: Icon = FolderOpen,
+  title,
+  description,
+  actionLabel,
+  actionText,
+  onAction,
+}) {
+  const ctaText = actionLabel || actionText
+
   return (
-    <div className="flex flex-col items-center justify-center py-16 text-center">
-      {Icon && (
-        <div className="w-16 h-16 rounded-full bg-surfaceLight flex items-center justify-center mb-4">
-          <Icon size={28} className="text-textSecondary" />
-        </div>
+    <div className="flex flex-col items-center justify-center py-14 px-6 text-center bg-[#121614] border border-[#242E28] rounded-xl">
+      <div className="w-14 h-14 rounded-xl bg-[#161B18] border border-[#242E28] flex items-center justify-center mb-4">
+        <Icon size={24} className="text-[#1DB954]" />
+      </div>
+      <h3 className="text-lg font-brand uppercase tracking-wider text-[#EAEFEA] mb-2">
+        {title}
+      </h3>
+      {description && (
+        <p className="text-xs font-mono text-[#8F9E94] max-w-md mb-6 leading-relaxed">
+          {description}
+        </p>
       )}
-      <h3 className="text-lg font-brand text-textPrimary mb-2">{title}</h3>
-      {description && <p className="text-sm text-textSecondary max-w-md mb-6">{description}</p>}
-      {actionLabel && onAction && (
+      {ctaText && onAction && (
         <button
           onClick={onAction}
-          className="px-4 py-2 text-sm bg-accent hover:bg-accentHover text-canvas rounded-md font-medium transition-colors"
+          className="px-4 py-2 text-xs font-mono font-bold bg-[#1DB954] hover:bg-[#1ED760] text-[#0A0D0B] rounded-lg transition-colors"
         >
-          {actionLabel}
+          {ctaText}
         </button>
       )}
     </div>

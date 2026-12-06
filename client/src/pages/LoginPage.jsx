@@ -2,7 +2,10 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Lock, Mail, ArrowRight, Loader2 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
-import VineDecoration from '../components/VineDecoration'
+import { useWorkspace } from '../context/WorkspaceContext'
+import CaveVinesOverlay from '../components/pixel/CaveVinesOverlay'
+import MossTerrarium from '../components/pixel/MossTerrarium'
+import PixelAvatar from '../components/pixel/PixelAvatar'
 
 export default function LoginPage() {
   const [email, setEmail] = useState('')
@@ -10,6 +13,7 @@ export default function LoginPage() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const { login } = useAuth()
+  const { fetchWorkspaces } = useWorkspace()
   const navigate = useNavigate()
 
   const handleSubmit = async (e) => {
@@ -22,6 +26,7 @@ export default function LoginPage() {
     setLoading(true)
     try {
       await login(email, password)
+      await fetchWorkspaces()
       navigate('/workspaces')
     } catch (err) {
       setError(
@@ -39,6 +44,7 @@ export default function LoginPage() {
     setLoading(true)
     try {
       await login(demoEmail, 'Demo@123')
+      await fetchWorkspaces()
       navigate('/workspaces')
     } catch (err) {
       setError(
@@ -49,70 +55,75 @@ export default function LoginPage() {
     }
   }
 
+  const demoRoles = [
+    { label: 'Owner', role: 'owner', seed: 'aarav', email: 'owner@roots.dev' },
+    { label: 'Manager', role: 'manager', seed: 'priya', email: 'manager@roots.dev' },
+    { label: 'Member', role: 'member', seed: 'rohan', email: 'member@roots.dev' },
+  ]
+
   return (
-    <div className="min-h-screen bg-canvas text-textPrimary flex flex-col items-center justify-center p-4">
-      <div className="relative w-full max-w-md bg-surface border border-border rounded-xl p-8 overflow-hidden shadow-2xl">
-        <div className="absolute top-0 left-0 right-0 h-3 overflow-hidden opacity-50">
-          <VineDecoration />
+    <div className="min-h-screen text-[#EAEFEA] flex flex-col items-center justify-center px-4 py-14 relative">
+      <CaveVinesOverlay variant="auth" />
+
+      <div className="bg-[#121614] border border-[#1DB954]/45 rounded-xl px-8 pt-10 pb-8 max-w-md w-full relative z-10">
+        <div className="-mt-16 mb-4 flex justify-center">
+          <MossTerrarium variant="emblem" />
         </div>
 
-        <div className="text-center mt-2 mb-6">
+        <div className="text-center mb-6">
           <Link to="/" className="inline-block group">
-            <h1 className="font-brand text-3xl font-bold tracking-widest text-accent group-hover:text-accentHover transition">
-              ROOTS
+            <h1 className="font-brand text-4xl tracking-[0.25em] text-[#1DB954] group-hover:text-[#1ED760] transition">
+              · ROOTS ·
             </h1>
           </Link>
-          <div className="flex items-center justify-center gap-1.5 mt-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-            <p className="font-mono text-xs text-textSecondary uppercase tracking-wider">
-              Cavern Terminal Login
-            </p>
-          </div>
+          <p className="font-mono text-[11px] text-[#8F9E94] uppercase tracking-[0.2em] mt-2">
+            • CAVERN TERMINAL LOGIN
+          </p>
         </div>
 
         {error && (
-          <div className="mb-4 p-3 rounded bg-priorityHigh/10 border border-priorityHigh/40 text-priorityHigh text-xs font-mono">
+          <div className="mb-4 p-3 rounded-lg bg-[#A85A4A]/15 border border-[#A85A4A]/50 text-[#E0917E] text-xs font-mono">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-mono text-textSecondary uppercase tracking-wider mb-1.5">
+            <label className="block text-[11px] font-mono text-[#8F9E94] uppercase tracking-wider mb-1.5">
               Email Address
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-textSecondary absolute left-3 top-3" />
+              <Mail className="w-4 h-4 text-[#8F9E94] absolute left-3 top-2.5" />
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@domain.com"
-                className="w-full bg-canvas border border-border rounded pl-9 pr-3 py-2 text-xs font-mono text-textPrimary placeholder-textSecondary/40 focus:border-accent focus:outline-none transition"
+                className="w-full bg-[#0C100E] border border-[#26322B] rounded-lg pl-9 pr-3 py-2 text-xs font-mono text-[#EAEFEA] placeholder-[#8F9E94]/40 focus:border-[#1DB954] focus:outline-none transition"
               />
             </div>
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="text-xs font-mono text-textSecondary uppercase tracking-wider">
+              <label className="text-[11px] font-mono text-[#8F9E94] uppercase tracking-wider">
                 Password
               </label>
               <Link
                 to="/forgot-password"
-                className="text-[11px] font-mono text-textSecondary hover:text-accent transition"
+                className="text-[11px] font-mono text-[#8F9E94] hover:text-[#1DB954] transition"
               >
                 Forgot password?
               </Link>
             </div>
             <div className="relative">
-              <Lock className="w-4 h-4 text-textSecondary absolute left-3 top-3" />
+              <Lock className="w-4 h-4 text-[#8F9E94] absolute left-3 top-2.5" />
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full bg-canvas border border-border rounded pl-9 pr-3 py-2 text-xs font-mono text-textPrimary placeholder-textSecondary/40 focus:border-accent focus:outline-none transition"
+                className="w-full bg-[#0C100E] border border-[#26322B] rounded-lg pl-9 pr-3 py-2 text-xs font-mono text-[#EAEFEA] placeholder-[#8F9E94]/40 focus:border-[#1DB954] focus:outline-none transition"
               />
             </div>
           </div>
@@ -120,7 +131,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-accent hover:bg-accentHover disabled:opacity-50 text-canvas font-mono font-bold text-xs py-2.5 rounded transition flex items-center justify-center gap-2 mt-2"
+            className="w-full bg-[#1DB954] hover:bg-[#1ED760] disabled:opacity-50 text-[#0A0D0B] font-mono font-bold text-xs py-2.5 rounded-lg transition flex items-center justify-center gap-2 mt-2"
           >
             {loading ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -133,41 +144,35 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <div className="mt-8 pt-6 border-t border-border">
-          <div className="text-center mb-3">
-            <span className="text-[10px] uppercase font-mono tracking-wider text-textSecondary px-2 py-0.5 rounded bg-surfaceLight border border-border">
-              Quick Demo Login
+        <div className="mt-7 pt-5 border-t border-[#242E28]">
+          <div className="flex items-center gap-2 mb-3.5">
+            <div className="h-px flex-1 bg-[#242E28]" />
+            <span className="text-[10px] uppercase font-mono tracking-widest text-[#8F9E94]">
+              QUICK DEMO LOGIN
             </span>
+            <div className="h-px flex-1 bg-[#242E28]" />
           </div>
 
-          <div className="grid grid-cols-3 gap-2">
-            <button
-              type="button"
-              onClick={() => handleDemoLogin('owner@roots.dev')}
-              className="py-1.5 px-2 rounded bg-surfaceLight border border-border hover:border-accent text-[11px] font-mono text-textPrimary hover:text-accent transition text-center"
-            >
-              Owner
-            </button>
-            <button
-              type="button"
-              onClick={() => handleDemoLogin('manager@roots.dev')}
-              className="py-1.5 px-2 rounded bg-surfaceLight border border-border hover:border-accent text-[11px] font-mono text-textPrimary hover:text-accent transition text-center"
-            >
-              Manager
-            </button>
-            <button
-              type="button"
-              onClick={() => handleDemoLogin('member@roots.dev')}
-              className="py-1.5 px-2 rounded bg-surfaceLight border border-border hover:border-accent text-[11px] font-mono text-textPrimary hover:text-accent transition text-center"
-            >
-              Member
-            </button>
+          <div className="grid grid-cols-3 gap-2.5">
+            {demoRoles.map((demo) => (
+              <button
+                key={demo.role}
+                type="button"
+                disabled={loading}
+                onClick={() => handleDemoLogin(demo.email)}
+                className="relative flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-full bg-[#161B18] border border-[#242E28] hover:border-[#1DB954] text-[11px] font-mono text-[#EAEFEA] hover:text-[#1DB954] transition disabled:opacity-50"
+              >
+                <PixelAvatar seed={demo.seed} role={demo.role} size={20} />
+                <span className="font-medium">{demo.label}</span>
+                <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#1DB954] border-2 border-[#121614]" />
+              </button>
+            ))}
           </div>
         </div>
 
-        <div className="mt-6 text-center font-mono text-xs text-textSecondary">
+        <div className="mt-6 text-center font-mono text-xs text-[#8F9E94]">
           Need an account?{' '}
-          <Link to="/register" className="text-accent hover:underline">
+          <Link to="/register" className="text-[#1DB954] hover:underline font-medium">
             Register workspace
           </Link>
         </div>

@@ -1,25 +1,17 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import {
-  FolderKanban,
-  Plus,
-  ArrowRight,
-  Calendar,
-  Layers,
-  Loader2,
-  Clock,
-  Filter,
-} from 'lucide-react'
+import { Link, useNavigate } from 'react-router-dom'
+import { Plus, ArrowRight, Calendar, Loader2 } from 'lucide-react'
 import { useWorkspace } from '../context/WorkspaceContext'
 import api from '../services/api'
 import Modal from '../components/Modal'
 import LoadingSkeleton from '../components/LoadingSkeleton'
 import EmptyState from '../components/EmptyState'
-import XPBar from '../components/XPBar'
+import XpProgressBar from '../components/pixel/XpProgressBar'
 import { useToast } from '../components/Toast'
 
 export default function ProjectsPage() {
   const { activeWorkspace } = useWorkspace()
+  const navigate = useNavigate()
   const [projects, setProjects] = useState([])
   const [loading, setLoading] = useState(true)
   const [filter, setFilter] = useState('all')
@@ -32,7 +24,10 @@ export default function ProjectsPage() {
   const { showToast } = useToast()
 
   const fetchProjects = async () => {
-    if (!activeWorkspace?._id) return
+    if (!activeWorkspace?._id) {
+      setLoading(false)
+      return
+    }
     try {
       const res = await api.get(`/projects/workspace/${activeWorkspace._id}`)
       setProjects(res.data)
@@ -82,35 +77,35 @@ export default function ProjectsPage() {
       <EmptyState
         title="No Workspace Selected"
         description="Select or create a workspace first to manage projects."
-        actionText="View Workspaces"
-        onAction={() => (window.location.href = '/workspaces')}
+        actionLabel="View Workspaces"
+        onAction={() => navigate('/workspaces')}
       />
     )
   }
 
   return (
     <div className="max-w-7xl mx-auto space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#242E28]">
         <div>
-          <h1 className="font-brand text-2xl font-bold tracking-wider text-textPrimary">
+          <h1 className="font-brand text-2xl font-bold tracking-wider uppercase text-[#EAEFEA]">
             PROJECTS
           </h1>
-          <p className="font-mono text-xs text-textSecondary mt-1">
+          <p className="font-mono text-xs text-[#8F9E94] mt-1">
             Active chambers in{' '}
-            <span className="text-accent">{activeWorkspace.name}</span>
+            <span className="text-[#1DB954]">{activeWorkspace.name}</span>
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1 bg-surface border border-border rounded p-1 text-xs font-mono">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex items-center gap-1 bg-[#121614] border border-[#242E28] rounded-lg p-1 text-xs font-mono">
             {['all', 'active', 'completed', 'archived'].map((status) => (
               <button
                 key={status}
                 onClick={() => setFilter(status)}
-                className={`px-2.5 py-1 rounded capitalize transition ${
+                className={`px-2.5 py-1 rounded-md capitalize transition ${
                   filter === status
-                    ? 'bg-accent text-canvas font-bold'
-                    : 'text-textSecondary hover:text-textPrimary'
+                    ? 'bg-[#1DB954] text-[#0A0D0B] font-bold'
+                    : 'text-[#8F9E94] hover:text-[#EAEFEA]'
                 }`}
               >
                 {status}
@@ -120,7 +115,7 @@ export default function ProjectsPage() {
 
           <button
             onClick={() => setCreateModalOpen(true)}
-            className="px-3.5 py-2 rounded bg-accent hover:bg-accentHover text-canvas font-mono font-bold text-xs transition flex items-center gap-2 shadow-sm shrink-0"
+            className="px-3.5 py-2 rounded-lg bg-[#1DB954] hover:bg-[#1ED760] text-[#0A0D0B] font-mono font-bold text-xs transition flex items-center gap-2 shrink-0"
           >
             <Plus className="w-4 h-4" />
             <span>New Project</span>
@@ -129,14 +124,12 @@ export default function ProjectsPage() {
       </div>
 
       {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <LoadingSkeleton count={3} />
-        </div>
+        <LoadingSkeleton count={3} />
       ) : filteredProjects.length === 0 ? (
         <EmptyState
           title="No Projects in this Chamber"
           description="Create your first project or adjust the status filter to see other projects."
-          actionText="Create Project"
+          actionLabel="Create Project"
           onAction={() => setCreateModalOpen(true)}
         />
       ) : (
@@ -144,45 +137,45 @@ export default function ProjectsPage() {
           {filteredProjects.map((p) => (
             <div
               key={p._id}
-              className="p-5 rounded-lg bg-surface border border-border hover:border-accent/40 transition flex flex-col justify-between group"
+              className="p-5 rounded-xl bg-[#161B18] border border-[#242E28] hover:border-[#1DB954]/45 transition flex flex-col justify-between group"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <span
-                    className={`text-[10px] uppercase font-mono px-2 py-0.5 rounded-full border ${
+                    className={`text-[10px] uppercase font-mono px-2.5 py-0.5 rounded-full border ${
                       p.status === 'completed'
-                        ? 'border-accent text-accent bg-accent/10'
+                        ? 'border-[#1DB954]/50 text-[#1DB954] bg-[#1DB954]/15'
                         : p.status === 'archived'
-                        ? 'border-priorityLow text-priorityLow bg-priorityLow/10'
-                        : 'border-accent/40 text-accent bg-accent/5'
+                        ? 'border-[#5C6B63]/50 text-[#8E9F95] bg-[#5C6B63]/20'
+                        : 'border-[#1DB954]/40 text-[#1DB954] bg-[#1DB954]/10'
                     }`}
                   >
                     {p.status}
                   </span>
-                  <div className="text-[11px] font-mono text-textSecondary">
+                  <div className="text-[11px] font-mono text-[#8F9E94]">
                     {p.doneTasks || 0} / {p.totalTasks || 0} tasks
                   </div>
                 </div>
 
                 <Link
                   to={`/projects/${p._id}/board`}
-                  className="block font-brand text-xl text-textPrimary group-hover:text-accent transition font-bold mb-2"
+                  className="block font-brand text-xl text-[#EAEFEA] group-hover:text-[#1DB954] transition tracking-wide uppercase mb-2"
                 >
                   {p.name}
                 </Link>
 
-                <p className="font-mono text-xs text-textSecondary line-clamp-2 mb-4 leading-relaxed">
+                <p className="font-mono text-xs text-[#8F9E94] line-clamp-2 mb-4 leading-relaxed">
                   {p.description || 'No description provided.'}
                 </p>
 
                 <div className="mb-4">
-                  <XPBar percentage={p.progress || 0} />
+                  <XpProgressBar percentage={p.progress || 0} />
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-border flex items-center justify-between text-xs font-mono">
-                <div className="text-[11px] text-textSecondary flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5" />
+              <div className="pt-4 border-t border-[#242E28] flex items-center justify-between text-xs font-mono">
+                <div className="text-[11px] text-[#8F9E94] flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5 text-[#1DB954]" />
                   <span>
                     {p.endDate
                       ? new Date(p.endDate).toLocaleDateString()
@@ -193,13 +186,13 @@ export default function ProjectsPage() {
                 <div className="flex items-center gap-2">
                   <Link
                     to={`/projects/${p._id}`}
-                    className="px-2.5 py-1 rounded bg-surfaceLight border border-border text-textSecondary hover:text-textPrimary hover:border-accent transition text-[11px]"
+                    className="px-2.5 py-1 rounded-lg bg-[#121614] border border-[#242E28] text-[#8F9E94] hover:text-[#EAEFEA] hover:border-[#1DB954]/45 transition text-[11px]"
                   >
                     Details
                   </Link>
                   <Link
                     to={`/projects/${p._id}/board`}
-                    className="px-2.5 py-1 rounded bg-accent hover:bg-accentHover text-canvas font-bold transition text-[11px] flex items-center gap-1"
+                    className="px-2.5 py-1 rounded-lg bg-[#1DB954] hover:bg-[#1ED760] text-[#0A0D0B] font-bold transition text-[11px] flex items-center gap-1"
                   >
                     <span>Board</span>
                     <ArrowRight className="w-3 h-3" />
@@ -218,7 +211,7 @@ export default function ProjectsPage() {
       >
         <form onSubmit={handleCreate} className="space-y-4 font-mono text-xs">
           <div>
-            <label className="block text-textSecondary uppercase tracking-wider mb-1.5">
+            <label className="block text-[11px] text-[#8F9E94] uppercase tracking-wider mb-1.5">
               Project Name
             </label>
             <input
@@ -227,12 +220,12 @@ export default function ProjectsPage() {
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. OVERGROWTH UI"
               required
-              className="w-full bg-canvas border border-border rounded px-3 py-2 text-textPrimary placeholder-textSecondary/40 focus:border-accent focus:outline-none transition"
+              className="w-full bg-[#0C100E] border border-[#26322B] rounded-lg px-3 py-2 text-[#EAEFEA] placeholder-[#8F9E94]/40 focus:border-[#1DB954] focus:outline-none transition"
             />
           </div>
 
           <div>
-            <label className="block text-textSecondary uppercase tracking-wider mb-1.5">
+            <label className="block text-[11px] text-[#8F9E94] uppercase tracking-wider mb-1.5">
               Description
             </label>
             <textarea
@@ -240,31 +233,31 @@ export default function ProjectsPage() {
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Brief description of the project goals..."
               rows={3}
-              className="w-full bg-canvas border border-border rounded px-3 py-2 text-textPrimary placeholder-textSecondary/40 focus:border-accent focus:outline-none transition resize-none"
+              className="w-full bg-[#0C100E] border border-[#26322B] rounded-lg px-3 py-2 text-[#EAEFEA] placeholder-[#8F9E94]/40 focus:border-[#1DB954] focus:outline-none transition resize-none"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-textSecondary uppercase tracking-wider mb-1.5">
+              <label className="block text-[11px] text-[#8F9E94] uppercase tracking-wider mb-1.5">
                 Start Date
               </label>
               <input
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-full bg-canvas border border-border rounded px-3 py-2 text-textPrimary focus:border-accent focus:outline-none transition"
+                className="w-full bg-[#0C100E] border border-[#26322B] rounded-lg px-3 py-2 text-[#EAEFEA] focus:border-[#1DB954] focus:outline-none transition"
               />
             </div>
             <div>
-              <label className="block text-textSecondary uppercase tracking-wider mb-1.5">
+              <label className="block text-[11px] text-[#8F9E94] uppercase tracking-wider mb-1.5">
                 End Date
               </label>
               <input
                 type="date"
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
-                className="w-full bg-canvas border border-border rounded px-3 py-2 text-textPrimary focus:border-accent focus:outline-none transition"
+                className="w-full bg-[#0C100E] border border-[#26322B] rounded-lg px-3 py-2 text-[#EAEFEA] focus:border-[#1DB954] focus:outline-none transition"
               />
             </div>
           </div>
@@ -273,14 +266,14 @@ export default function ProjectsPage() {
             <button
               type="button"
               onClick={() => setCreateModalOpen(false)}
-              className="px-4 py-2 rounded border border-border text-textSecondary hover:text-textPrimary transition"
+              className="px-4 py-2 rounded-lg bg-[#161B18] border border-[#242E28] text-[#8F9E94] hover:text-[#EAEFEA] transition"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="px-4 py-2 rounded bg-accent hover:bg-accentHover text-canvas font-bold transition flex items-center gap-2"
+              className="px-4 py-2 rounded-lg bg-[#1DB954] hover:bg-[#1ED760] text-[#0A0D0B] font-bold transition flex items-center gap-2"
             >
               {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
               <span>Create Project</span>

@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
 import {
-  Bell,
   CheckCheck,
   Check,
   Clock,
@@ -57,22 +56,22 @@ export default function NotificationsPage() {
 
   const getIcon = (type) => {
     if (type?.includes('comment'))
-      return <MessageSquare className="w-4 h-4 text-accent" />
+      return <MessageSquare className="w-4 h-4 text-[#1DB954]" />
     if (type?.includes('task'))
-      return <CheckSquare className="w-4 h-4 text-accent" />
-    return <Info className="w-4 h-4 text-accent" />
+      return <CheckSquare className="w-4 h-4 text-[#1DB954]" />
+    return <Info className="w-4 h-4 text-[#1DB954]" />
   }
 
   const unreadCount = notifications.filter((n) => !n.isRead).length
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#242E28]">
         <div>
-          <h1 className="font-brand text-2xl font-bold tracking-wider text-textPrimary">
+          <h1 className="font-brand text-2xl font-bold tracking-wider uppercase text-[#EAEFEA]">
             NOTIFICATIONS
           </h1>
-          <p className="font-mono text-xs text-textSecondary mt-1">
+          <p className="font-mono text-xs text-[#8F9E94] mt-1">
             Personal task alerts, mentions, and chamber updates
           </p>
         </div>
@@ -80,16 +79,16 @@ export default function NotificationsPage() {
         {unreadCount > 0 && (
           <button
             onClick={handleMarkAllAsRead}
-            className="px-3.5 py-1.5 rounded bg-surface border border-border hover:border-accent text-xs font-mono text-textPrimary hover:text-accent transition flex items-center gap-2 self-start sm:self-auto"
+            className="px-3.5 py-2 rounded-lg bg-[#161B18] border border-[#242E28] hover:border-[#1DB954] text-xs font-mono text-[#EAEFEA] hover:text-[#1DB954] transition flex items-center gap-2 self-start sm:self-auto"
           >
-            <CheckCheck className="w-4 h-4 text-accent" />
+            <CheckCheck className="w-4 h-4 text-[#1DB954]" />
             <span>Mark All as Read</span>
           </button>
         )}
       </div>
 
       {loading ? (
-        <LoadingSkeleton count={3} />
+        <LoadingSkeleton type="list" count={4} />
       ) : notifications.length === 0 ? (
         <EmptyState
           title="All Caught Up"
@@ -100,21 +99,21 @@ export default function NotificationsPage() {
           {notifications.map((n) => (
             <div
               key={n._id}
-              className={`p-4 rounded-lg bg-surface border transition flex items-start justify-between gap-4 ${
+              className={`p-4 rounded-xl bg-[#161B18] border transition flex items-start justify-between gap-4 ${
                 !n.isRead
-                  ? 'border-l-4 border-l-accent border-border bg-surfaceLight/30'
-                  : 'border-border opacity-75'
+                  ? 'border-[#242E28] border-l-[3px] border-l-[#1DB954]'
+                  : 'border-[#242E28] opacity-70'
               }`}
             >
-              <div className="flex items-start gap-3 min-w-0 flex-1">
-                <div className="w-8 h-8 rounded bg-surfaceLight border border-border flex items-center justify-center shrink-0 mt-0.5">
+              <div className="flex items-start gap-3.5 min-w-0 flex-1">
+                <div className="w-9 h-9 rounded-lg bg-[#121614] border border-[#242E28] flex items-center justify-center shrink-0">
                   {getIcon(n.type)}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-textPrimary font-medium text-xs leading-relaxed">
+                  <p className="text-[#EAEFEA] font-medium text-xs leading-relaxed">
                     {n.message}
                   </p>
-                  <div className="text-[11px] text-textSecondary mt-1 flex items-center gap-1.5">
+                  <div className="text-[11px] text-[#8F9E94] mt-1.5 flex items-center gap-1.5">
                     <Clock className="w-3 h-3" />
                     <span>
                       {new Date(n.createdAt).toLocaleDateString()} at{' '}
@@ -130,7 +129,7 @@ export default function NotificationsPage() {
               {!n.isRead && (
                 <button
                   onClick={() => handleMarkAsRead(n._id)}
-                  className="px-2 py-1 rounded bg-surfaceLight border border-border hover:border-accent text-[11px] text-accent transition flex items-center gap-1 shrink-0"
+                  className="px-2.5 py-1.5 rounded-lg bg-[#121614] border border-[#242E28] hover:border-[#1DB954] text-[11px] text-[#1DB954] transition flex items-center gap-1 shrink-0"
                   title="Mark as Read"
                 >
                   <Check className="w-3 h-3" />

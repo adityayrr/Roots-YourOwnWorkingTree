@@ -1,22 +1,17 @@
 import { useState, useEffect } from 'react'
-import {
-  ChevronLeft,
-  ChevronRight,
-  Calendar as CalendarIcon,
-  CheckSquare,
-  Flag,
-  Clock,
-  X,
-} from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { ChevronLeft, ChevronRight, CheckSquare, Flag } from 'lucide-react'
 import { useWorkspace } from '../context/WorkspaceContext'
 import api from '../services/api'
 import LoadingSkeleton from '../components/LoadingSkeleton'
+import EmptyState from '../components/EmptyState'
 import PriorityBadge from '../components/PriorityBadge'
 import StatusBadge from '../components/StatusBadge'
 import Modal from '../components/Modal'
 
 export default function CalendarPage() {
   const { activeWorkspace } = useWorkspace()
+  const navigate = useNavigate()
   const [currentDate, setCurrentDate] = useState(new Date())
   const [tasks, setTasks] = useState([])
   const [milestones, setMilestones] = useState([])
@@ -27,7 +22,10 @@ export default function CalendarPage() {
   const month = currentDate.getMonth()
 
   const fetchCalendarData = async () => {
-    if (!activeWorkspace?._id) return
+    if (!activeWorkspace?._id) {
+      setLoading(false)
+      return
+    }
     setLoading(true)
     try {
       const projRes = await api.get(`/projects/workspace/${activeWorkspace._id}`)
@@ -114,32 +112,43 @@ export default function CalendarPage() {
     today.getMonth() === month &&
     today.getDate() === day
 
+  if (!activeWorkspace) {
+    return (
+      <EmptyState
+        title="No Workspace Selected"
+        description="Select a workspace to inspect your project calendar schedule."
+        actionLabel="View Workspaces"
+        onAction={() => navigate('/workspaces')}
+      />
+    )
+  }
+
   return (
     <div className="max-w-6xl mx-auto space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#242E28]">
         <div>
-          <h1 className="font-brand text-2xl font-bold tracking-wider text-textPrimary">
+          <h1 className="font-brand text-2xl font-bold tracking-wider uppercase text-[#EAEFEA]">
             CALENDAR SCHEDULE
           </h1>
-          <p className="font-mono text-xs text-textSecondary mt-1">
+          <p className="font-mono text-xs text-[#8F9E94] mt-1">
             Chamber task deadlines and project release milestones
           </p>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 bg-surface border border-border rounded px-3 py-1.5 font-mono text-xs">
+          <div className="flex items-center gap-2 bg-[#121614] border border-[#242E28] rounded-lg px-3 py-1.5 font-mono text-xs">
             <button
               onClick={prevMonth}
-              className="text-textSecondary hover:text-textPrimary transition p-1"
+              className="text-[#8F9E94] hover:text-[#EAEFEA] transition p-1"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className="font-brand text-sm tracking-wider text-accent min-w-[130px] text-center font-bold">
+            <span className="font-brand text-base tracking-wider uppercase text-[#1DB954] min-w-[140px] text-center">
               {monthNames[month]} {year}
             </span>
             <button
               onClick={nextMonth}
-              className="text-textSecondary hover:text-textPrimary transition p-1"
+              className="text-[#8F9E94] hover:text-[#EAEFEA] transition p-1"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -147,7 +156,7 @@ export default function CalendarPage() {
 
           <button
             onClick={() => setCurrentDate(new Date())}
-            className="px-3 py-1.5 rounded bg-surface border border-border hover:border-accent text-xs font-mono text-textPrimary hover:text-accent transition"
+            className="px-3.5 py-2 rounded-lg bg-[#161B18] border border-[#242E28] hover:border-[#1DB954] text-xs font-mono text-[#EAEFEA] hover:text-[#1DB954] transition"
           >
             Today
           </button>
@@ -157,20 +166,23 @@ export default function CalendarPage() {
       {loading ? (
         <LoadingSkeleton count={3} />
       ) : (
-        <div className="bg-surface border border-border rounded-xl overflow-hidden shadow-sm">
-          <div className="grid grid-cols-7 border-b border-border bg-surfaceLight font-mono text-[11px] text-center text-textSecondary font-semibold">
+        <div className="bg-[#121614] border border-[#242E28] rounded-xl overflow-hidden">
+          <div className="grid grid-cols-7 border-b border-[#242E28] bg-[#161B18] font-mono text-[11px] text-center text-[#8F9E94] font-semibold">
             {dayHeaders.map((dh) => (
-              <div key={dh} className="py-2.5 border-r last:border-r-0 border-border">
+              <div
+                key={dh}
+                className="py-2.5 border-r last:border-r-0 border-[#242E28]"
+              >
                 {dh}
               </div>
             ))}
           </div>
 
-          <div className="grid grid-cols-7 auto-rows-fr font-mono text-xs divide-x divide-y divide-border">
+          <div className="grid grid-cols-7 auto-rows-fr font-mono text-xs divide-x divide-y divide-[#242E28]">
             {Array.from({ length: firstDayIndex }).map((_, i) => (
               <div
                 key={`empty-${i}`}
-                className="min-h-[100px] p-2 bg-canvas/30"
+                className="min-h-[105px] p-2 bg-[#0A0D0B]/50"
               />
             ))}
 
@@ -192,24 +204,28 @@ export default function CalendarPage() {
                       milestones: dayMilestones,
                     })
                   }
-                  className={`min-h-[105px] p-2 flex flex-col justify-between transition-colors ${
+                  className={`min-h-[110px] p-2 flex flex-col justify-between transition-colors ${
                     hasEvents
-                      ? 'cursor-pointer hover:bg-surfaceLight/60'
-                      : 'hover:bg-surfaceLight/20'
-                  } ${todayCheck ? 'bg-accent/5 ring-1 ring-inset ring-accent' : ''}`}
+                      ? 'cursor-pointer hover:bg-[#161B18]'
+                      : 'hover:bg-[#161B18]/40'
+                  } ${
+                    todayCheck
+                      ? 'bg-[#1DB954]/5 ring-1 ring-inset ring-[#1DB954]'
+                      : ''
+                  }`}
                 >
                   <div className="flex items-center justify-between mb-1">
                     <span
                       className={`text-xs font-bold px-1.5 py-0.5 rounded ${
                         todayCheck
-                          ? 'bg-accent text-canvas'
-                          : 'text-textPrimary'
+                          ? 'bg-[#1DB954] text-[#0A0D0B]'
+                          : 'text-[#EAEFEA]'
                       }`}
                     >
                       {day}
                     </span>
                     {hasEvents && (
-                      <span className="text-[10px] text-textSecondary">
+                      <span className="text-[10px] text-[#8F9E94]">
                         {dayTasks.length + dayMilestones.length}
                       </span>
                     )}
@@ -219,7 +235,7 @@ export default function CalendarPage() {
                     {dayMilestones.slice(0, 2).map((m) => (
                       <div
                         key={m._id}
-                        className="truncate text-[10px] px-1.5 py-0.5 rounded bg-priorityMedium/20 border border-priorityMedium/40 text-priorityMedium flex items-center gap-1"
+                        className="truncate text-[10px] px-1.5 py-0.5 rounded bg-[#9E8242]/20 border border-[#9E8242]/50 text-[#D4B86A] flex items-center gap-1"
                       >
                         <Flag className="w-2.5 h-2.5 shrink-0" />
                         <span className="truncate">{m.title}</span>
@@ -229,15 +245,15 @@ export default function CalendarPage() {
                     {dayTasks.slice(0, 2).map((t) => (
                       <div
                         key={t._id}
-                        className="truncate text-[10px] px-1.5 py-0.5 rounded bg-accent/15 border border-accent/30 text-accent flex items-center gap-1"
+                        className="truncate text-[10px] px-1.5 py-0.5 rounded bg-[#1DB954]/15 border border-[#1DB954]/45 text-[#1DB954] flex items-center gap-1"
                       >
-                        <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#1DB954] shrink-0" />
                         <span className="truncate">{t.title}</span>
                       </div>
                     ))}
 
                     {dayTasks.length + dayMilestones.length > 4 && (
-                      <div className="text-[9px] text-textSecondary text-right">
+                      <div className="text-[9px] text-[#8F9E94] text-right">
                         +{dayTasks.length + dayMilestones.length - 4} more
                       </div>
                     )}
@@ -258,7 +274,7 @@ export default function CalendarPage() {
           <div className="space-y-4 font-mono text-xs">
             {selectedDayEvents.milestones.length > 0 && (
               <div>
-                <div className="flex items-center gap-1.5 text-priorityMedium text-[11px] uppercase tracking-wider mb-2 font-bold">
+                <div className="flex items-center gap-1.5 text-[#D4B86A] text-[11px] uppercase tracking-wider mb-2 font-bold">
                   <Flag className="w-3.5 h-3.5" />
                   <span>Milestones</span>
                 </div>
@@ -266,13 +282,13 @@ export default function CalendarPage() {
                   {selectedDayEvents.milestones.map((m) => (
                     <div
                       key={m._id}
-                      className="p-3 rounded bg-surfaceLight border border-border space-y-1"
+                      className="p-3 rounded-lg bg-[#161B18] border border-[#242E28] space-y-1"
                     >
-                      <div className="font-semibold text-textPrimary">
+                      <div className="font-semibold text-[#EAEFEA]">
                         {m.title}
                       </div>
                       {m.description && (
-                        <p className="text-textSecondary text-[11px]">
+                        <p className="text-[#8F9E94] text-[11px]">
                           {m.description}
                         </p>
                       )}
@@ -284,7 +300,7 @@ export default function CalendarPage() {
 
             {selectedDayEvents.tasks.length > 0 && (
               <div>
-                <div className="flex items-center gap-1.5 text-accent text-[11px] uppercase tracking-wider mb-2 font-bold">
+                <div className="flex items-center gap-1.5 text-[#1DB954] text-[11px] uppercase tracking-wider mb-2 font-bold">
                   <CheckSquare className="w-3.5 h-3.5" />
                   <span>Tasks Due</span>
                 </div>
@@ -292,13 +308,13 @@ export default function CalendarPage() {
                   {selectedDayEvents.tasks.map((t) => (
                     <div
                       key={t._id}
-                      className="p-3 rounded bg-surfaceLight border border-border flex items-center justify-between gap-3"
+                      className="p-3 rounded-lg bg-[#161B18] border border-[#242E28] flex items-center justify-between gap-3"
                     >
                       <div className="min-w-0 flex-1">
-                        <div className="font-semibold text-textPrimary truncate">
+                        <div className="font-semibold text-[#EAEFEA] truncate">
                           {t.title}
                         </div>
-                        <div className="flex items-center gap-2 mt-1">
+                        <div className="flex items-center gap-2 mt-1.5">
                           <PriorityBadge priority={t.priority} />
                           <StatusBadge status={t.status} />
                         </div>
