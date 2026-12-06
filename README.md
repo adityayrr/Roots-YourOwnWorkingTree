@@ -1,221 +1,215 @@
 # 🌿 ROOTS — Project Management & Team Collaboration Platform
 
-ROOTS is a full-stack project management and team collaboration platform that empowers teams to organize workspaces, manage projects with Kanban boards, track milestones, and stay aligned through real-time activity feeds and notifications — all with built-in role-based access control.
+ROOTS is a full-stack Project Management & Team Collaboration platform built around a calm, matte overgrown-cave aesthetic. Teams can organize isolated workspaces, manage projects across interactive Kanban boards and list views, track milestones and calendar deadlines, and collaborate through real-time activity feeds and notifications — backed by JWT authentication and strict role-based access control.
 
-## ✨ Features
+## 🌐 Live Deployment & Demo
 
-- **Workspaces** — Create isolated team spaces with invite-code-based onboarding
-- **Kanban Board** — Drag-and-drop task management across To Do, In Progress, Review, and Done columns
-- **Milestones** — Track project goals with due dates and completion status
-- **Calendar View** — Visualize task deadlines and upcoming milestones
-- **Role-Based Access Control (RBAC)** — Owner, Manager, and Member roles with granular permissions
-- **Activity Feed** — Real-time log of all project and task actions
-- **Notifications** — In-app alerts for assignments, comments, and status changes
-- **Dashboard** — Overview of project progress, overdue tasks, and upcoming deadlines
-- **User Profiles** — Customizable profiles with avatar generation and bio
-- **Password Recovery** — Forgot/reset password flow with token-based verification
+| Resource | Link |
+| --- | --- |
+| **Live Web App (Vercel)** | [https://roots-collab.vercel.app](https://roots-collab.vercel.app) |
+| **Backend REST API (Render)** | [https://roots-api-jgji.onrender.com](https://roots-api-jgji.onrender.com) |
+| **Video Walkthrough** | `<PASTE_YOUR_PUBLIC_VIDEO_LINK_HERE>` |
+
+> **Note:** The backend is hosted on Render's free tier and may take 30–50 seconds to wake up on the very first request after 15 minutes of inactivity.
+
+## ✨ Key Features
+
+- **Authentication & Security** — Register, login, logout, profile updates, password change, and token-based forgot/reset password flow using `bcryptjs` password hashing and `JWT` access tokens.
+- **Quick Demo Login** — One-click `Owner`, `Manager`, and `Member` role login buttons on `/login` for instant walkthroughs.
+- **Workspaces & Invite Codes** — Create workspaces, switch active spaces, copy 6-character invite codes (e.g., `MOSS-492`), and join via the modal or inline Quick Join bar with duplicate-membership validation.
+- **Role-Based Access Control (RBAC)** — `Owner`, `Manager`, and `Member` roles enforced strictly on backend Express middleware (returning `403 Forbidden` on unauthorized routes, not just hidden in the UI).
+- **Workspace Dashboard** — Live MongoDB-aggregated metrics (Active Projects, Tasks Assigned, Overdue Tasks, Completed Tasks), segmented XP-style project progress bars, Upcoming Deadlines, Tasks Assigned to Me, and Recent Activity.
+- **Kanban Board & List View** — Drag-and-drop tasks across `To Do`, `In Progress`, `Review`, and `Done` columns, switch to List View, filter by Assignee, Priority, or Status, and toggle `My Focus` to isolate your assigned tasks.
+- **Task Collaboration** — Multi-member task assignment, labels, attachment links, comments with author and timestamp, automatic activity logging, and in-app notifications.
+- **Milestones & Calendar** — Vertical milestone timelines with completion tracking and a monthly calendar grid highlighting task deadlines and milestones.
+- **Overgrown Cave UI System** — Matte midnight-black dot-matrix canvas (`#0A0D0B`), crisp Spotify green (`#1DB954`) accents, **Doto** dot-matrix headings paired with **JetBrains Mono**, deterministic pixel-art character avatars, an interactive workspace-bound **Sidebar Cave Diorama**, and **Adaptive Overgrowth Vines** that grow or trim cleanly based on each section's item count.
 
 ## 🛠 Tech Stack
 
-| Layer    | Technology                       |
-| -------- | -------------------------------- |
-| Frontend | React 18, Vite, Tailwind CSS    |
-| Backend  | Node.js, Express.js             |
-| Database | MongoDB, Mongoose               |
-| Auth     | JSON Web Tokens (JWT), bcryptjs |
+| Layer | Technology |
+| --- | --- |
+| **Frontend** | React 18, Vite, React Router DOM, Tailwind CSS, Axios, Lucide React |
+| **Typography & UI** | Google Fonts (`Doto`, `JetBrains Mono`), Custom Crisp-Edge Pixel SVGs |
+| **Backend** | Node.js, Express.js |
+| **Database** | MongoDB Atlas, Mongoose |
+| **Authentication** | JSON Web Tokens (JWT), `bcryptjs` |
+| **Deployment** | Vercel (Frontend), Render (Backend), MongoDB Atlas (Database) |
 
-## 🚀 Setup
+## 🚀 Local Setup & Installation
 
 ### Prerequisites
 
 - Node.js 18+
-- MongoDB (local or Atlas connection string)
+- MongoDB Atlas cluster or local MongoDB instance
 
-### Installation
+### 1. Clone & Install Dependencies
 
 ```bash
-git clone https://github.com/your-username/roots.git
-cd roots
+git clone [https://github.com/adityayrr/Roots-YourOwnWorkingTree.git](https://github.com/adityayrr/Roots-YourOwnWorkingTree.git)
+cd Roots-YourOwnWorkingTree
 
 cd server && npm install
 cd ../client && npm install
 ```
 
-### Environment Variables
+### 2. Configure Environment Variables
 
-Create a `server/.env` file using the example:
+Copy the example environment files and fill in your values (never commit `.env` files to GitHub):
 
 ```bash
 cp server/.env.example server/.env
-```
-
-Create a `client/.env` file using the example:
-
-```bash
 cp client/.env.example client/.env
 ```
 
-| Variable       | Description                          | Default                        |
-| -------------- | ------------------------------------ | ------------------------------ |
-| `MONGO_URI`    | MongoDB connection string            | `mongodb://localhost:27017/roots` |
-| `JWT_SECRET`   | Secret key for signing JSON Web Tokens | `your_jwt_secret_here`        |
-| `PORT`         | Backend server port                  | `5000`                         |
-| `CLIENT_URL`   | Frontend origin for CORS             | `http://localhost:5173`        |
-| `VITE_API_URL` | API base URL used by the frontend    | `http://localhost:5000/api`    |
+| Variable | Location | Description | Example / Default |
+| --- | --- | --- | --- |
+| `MONGO_URI` | `server/.env` | MongoDB connection string (include `/roots` database name) | `mongodb+srv://<user>:<pass>@<cluster>.mongodb.net/roots?retryWrites=true&w=majority` |
+| `JWT_SECRET` | `server/.env` | Secret key for signing JWT access tokens | `your_jwt_secret_here` |
+| `PORT` | `server/.env` | Backend Express server port | `5000` |
+| `CLIENT_URL` | `server/.env` | Allowed frontend origin for CORS (no trailing slash) | `http://localhost:5173` |
+| `VITE_API_URL` | `client/.env` | Backend API base URL ending in `/api` (no trailing slash) | `http://localhost:5000/api` |
 
-### Seed the Database
+### 3. Seed Demo Data
+
+Populate MongoDB with 3 demo users, the `Cavern Studio` workspace (`MOSS-492`), 2 projects (`OVERGROWTH`, `SPORE API`), 10 tasks, comments, milestones, activity logs, and notifications:
 
 ```bash
 cd server
 npm run seed
 ```
 
-### Run the Application
+### 4. Run Locally
 
-**Backend:**
+**Start Backend (`http://localhost:5000`):**
 
 ```bash
 cd server
 npm run dev
 ```
 
-**Frontend:**
+**Start Frontend (`http://localhost:5173`):**
 
 ```bash
 cd client
 npm run dev
 ```
 
-The backend runs on `http://localhost:5000` and the frontend on `http://localhost:5173`.
+## 🔐 Demo Credentials
+
+| Role | Name | Email | Password | Permissions |
+| --- | --- | --- | --- | --- |
+| **Owner** | Aarav Sharma | `owner@roots.dev` | `Demo@123` | Full workspace, role, member, project, and task control |
+| **Manager** | Priya Nair | `manager@roots.dev` | `Demo@123` | Create/edit/archive projects, manage project members, tasks, and milestones |
+| **Member** | Rohan Verma | `member@roots.dev` | `Demo@123` | View workspace projects, create/update tasks, post comments; blocked (`403`) from admin actions |
+
+**Demo Workspace Invite Code:** `MOSS-492` (`Cavern Studio`)
 
 ## 🗄 Database Schema
 
-ROOTS uses 10 MongoDB collections:
+ROOTS persists all application state across 10 MongoDB collections via Mongoose:
 
-| Model             | Description                                                      |
-| ----------------- | ---------------------------------------------------------------- |
-| **User**          | Stores user credentials, profile info, avatar seed, and reset tokens |
-| **Workspace**     | Team workspaces with name, description, owner, and invite code   |
-| **WorkspaceMember** | Maps users to workspaces with roles (owner / manager / member)   |
-| **Project**       | Projects within a workspace with dates, status, and owner        |
-| **ProjectMember** | Maps users to projects they belong to                            |
-| **Task**          | Tasks with title, assignees, priority, status, labels, and attachments |
-| **Comment**       | Comments on tasks with body text                                 |
-| **Milestone**     | Project milestones with due dates and completion tracking         |
-| **Activity**      | Audit log of actions across workspaces and projects              |
-| **Notification**  | Per-user notifications with read/unread state                    |
+| Model | Key Fields & Role |
+| --- | --- |
+| **User** | `name`, `email`, `passwordHash`, `avatarSeed`, `bio`, `resetToken`, `resetTokenExpiry` |
+| **Workspace** | `name`, `description`, `ownerId`, `inviteCode` |
+| **WorkspaceMember** | `workspaceId`, `userId`, `role` (`owner` / `manager` / `member`) with unique compound index |
+| **Project** | `workspaceId`, `name`, `description`, `ownerId`, `startDate`, `endDate`, `status` |
+| **ProjectMember** | `projectId`, `userId` with unique compound index |
+| **Task** | `projectId`, `workspaceId`, `title`, `description`, `assigneeIds`, `priority`, `status`, `dueDate`, `labels`, `attachments`, `createdBy` |
+| **Comment** | `taskId`, `userId`, `body`, `createdAt` |
+| **Milestone** | `projectId`, `title`, `description`, `dueDate`, `isCompleted` |
+| **Activity** | `workspaceId`, `projectId`, `actorId`, `action`, `entityType`, `entityId`, `timestamp` |
+| **Notification** | `userId`, `workspaceId`, `message`, `type`, `entityId`, `isRead` |
 
-## 📡 API Endpoints
+## 📡 REST API Endpoints
 
-All endpoints except Auth (register/login/forgot/reset) require a valid JWT in the `Authorization: Bearer <token>` header.
+All private endpoints require a valid JWT in the `Authorization: Bearer <token>` header.
 
 ### Auth
 
-| Method | Endpoint                  | Description               |
-| ------ | ------------------------- | ------------------------- |
-| POST   | `/api/auth/register`      | Register a new user       |
-| POST   | `/api/auth/login`         | Log in and receive JWT    |
-| POST   | `/api/auth/logout`        | Log out                   |
-| GET    | `/api/auth/me`            | Get current user profile  |
-| PUT    | `/api/auth/profile`       | Update profile            |
-| PUT    | `/api/auth/change-password` | Change password          |
-| POST   | `/api/auth/forgot-password` | Request password reset   |
-| POST   | `/api/auth/reset-password`  | Reset password with token |
+| Method | Endpoint | Description | Access |
+| --- | --- | --- | --- |
+| `POST` | `/api/auth/register` | Register a new user account | Public |
+| `POST` | `/api/auth/login` | Authenticate user and return JWT | Public |
+| `POST` | `/api/auth/logout` | Log out current session | Authenticated |
+| `GET` | `/api/auth/me` | Fetch current authenticated user | Authenticated |
+| `PUT` | `/api/auth/profile` | Update name, bio, and avatar seed | Authenticated |
+| `PUT` | `/api/auth/change-password` | Change password with current password check | Authenticated |
+| `POST` | `/api/auth/forgot-password` | Generate password reset token | Public |
+| `POST` | `/api/auth/reset-password` | Reset password using valid token | Public |
 
 ### Workspaces
 
-| Method | Endpoint                                  | Description              | Access |
-| ------ | ----------------------------------------- | ------------------------ | ------ |
-| GET    | `/api/workspaces`                         | List user's workspaces   | All    |
-| POST   | `/api/workspaces`                         | Create a workspace       | All    |
-| GET    | `/api/workspaces/:id`                     | Get workspace details    | All    |
-| PUT    | `/api/workspaces/:id`                     | Update workspace         | Owner  |
-| POST   | `/api/workspaces/join`                    | Join via invite code     | All    |
-| GET    | `/api/workspaces/:id/members`             | List workspace members   | All    |
-| PUT    | `/api/workspaces/:id/members/:userId/role` | Update member role       | Owner  |
-| DELETE | `/api/workspaces/:id/members/:userId`     | Remove a member          | Owner  |
+| Method | Endpoint | Description | Access |
+| --- | --- | --- | --- |
+| `GET` | `/api/workspaces` | List workspaces the user belongs to | Authenticated |
+| `POST` | `/api/workspaces` | Create a new workspace | Authenticated |
+| `GET` | `/api/workspaces/:id` | Get workspace details | Member+ |
+| `PUT` | `/api/workspaces/:id` | Update workspace details | Owner |
+| `POST` | `/api/workspaces/join` | Join a workspace via 6-char invite code | Authenticated |
+| `GET` | `/api/workspaces/:id/members` | List workspace members and roles | Member+ |
+| `PUT` | `/api/workspaces/:id/members/:userId/role` | Update a member's role | Owner |
+| `DELETE` | `/api/workspaces/:id/members/:userId` | Remove a member from the workspace | Owner |
 
 ### Projects
 
-| Method | Endpoint                                 | Description            | Access        |
-| ------ | ---------------------------------------- | ---------------------- | ------------- |
-| GET    | `/api/projects/workspace/:workspaceId`   | List workspace projects | All           |
-| POST   | `/api/projects/workspace/:workspaceId`   | Create a project       | Owner, Manager |
-| GET    | `/api/projects/:id`                      | Get project details    | All           |
-| PUT    | `/api/projects/:id`                      | Update project         | Owner, Manager |
-| PATCH  | `/api/projects/:id/archive`              | Archive project        | Owner, Manager |
-| DELETE | `/api/projects/:id`                      | Delete project         | Owner, Manager |
-| POST   | `/api/projects/:id/members`              | Add project member     | Owner, Manager |
-| DELETE | `/api/projects/:id/members/:userId`      | Remove project member  | Owner, Manager |
+| Method | Endpoint | Description | Access |
+| --- | --- | --- | --- |
+| `GET` | `/api/projects/workspace/:workspaceId` | List projects in a workspace | Member+ |
+| `POST` | `/api/projects/workspace/:workspaceId` | Create a new project | Owner, Manager |
+| `GET` | `/api/projects/:id` | Get project details | Member+ |
+| `PUT` | `/api/projects/:id` | Update project details | Owner, Manager |
+| `PATCH` | `/api/projects/:id/archive` | Archive or unarchive a project | Owner, Manager |
+| `DELETE` | `/api/projects/:id` | Permanently delete a project | Owner, Manager |
+| `POST` | `/api/projects/:id/members` | Add a member to a project | Owner, Manager |
+| `DELETE` | `/api/projects/:id/members/:userId` | Remove a member from a project | Owner, Manager |
 
 ### Tasks
 
-| Method | Endpoint                          | Description          | Access |
-| ------ | --------------------------------- | -------------------- | ------ |
-| GET    | `/api/tasks/project/:projectId`   | List project tasks   | All    |
-| POST   | `/api/tasks/project/:projectId`   | Create a task        | All    |
-| GET    | `/api/tasks/:id`                  | Get task details     | All    |
-| PUT    | `/api/tasks/:id`                  | Update a task        | All    |
-| PATCH  | `/api/tasks/:id/status`           | Update task status   | All    |
-| DELETE | `/api/tasks/:id`                  | Delete a task        | All    |
+| Method | Endpoint | Description | Access |
+| --- | --- | --- | --- |
+| `GET` | `/api/tasks/project/:projectId` | List project tasks (supports `assignee`, `priority`, `status`, `myFocus` filters) | Member+ |
+| `POST` | `/api/tasks/project/:projectId` | Create a task | Member+ |
+| `GET` | `/api/tasks/:id` | Get single task details | Member+ |
+| `PUT` | `/api/tasks/:id` | Update task fields | Member+ |
+| `PATCH` | `/api/tasks/:id/status` | Move task across Kanban columns | Member+ |
+| `DELETE` | `/api/tasks/:id` | Delete a task | Member+ |
 
-### Comments
+### Comments, Milestones, Activities, Notifications & Dashboard
 
-| Method | Endpoint                       | Description        | Access |
-| ------ | ------------------------------ | ------------------ | ------ |
-| GET    | `/api/comments/task/:taskId`   | List task comments | All    |
-| POST   | `/api/comments/task/:taskId`   | Add a comment      | All    |
-| DELETE | `/api/comments/:id`            | Delete a comment   | All    |
-
-### Milestones
-
-| Method | Endpoint                              | Description          | Access |
-| ------ | ------------------------------------- | -------------------- | ------ |
-| GET    | `/api/milestones/project/:projectId`  | List milestones      | All    |
-| POST   | `/api/milestones/project/:projectId`  | Create a milestone   | All    |
-| PUT    | `/api/milestones/:id`                 | Update a milestone   | All    |
-| DELETE | `/api/milestones/:id`                 | Delete a milestone   | All    |
-
-### Activities
-
-| Method | Endpoint                                   | Description               | Access |
-| ------ | ------------------------------------------ | ------------------------- | ------ |
-| GET    | `/api/activities/workspace/:workspaceId`   | Workspace activity feed   | All    |
-| GET    | `/api/activities/project/:projectId`       | Project activity feed     | All    |
-
-### Notifications
-
-| Method | Endpoint                        | Description             | Access |
-| ------ | ------------------------------- | ----------------------- | ------ |
-| GET    | `/api/notifications`            | List user notifications | All    |
-| PATCH  | `/api/notifications/:id/read`   | Mark one as read        | All    |
-| PATCH  | `/api/notifications/read-all`   | Mark all as read        | All    |
-
-### Dashboard
-
-| Method | Endpoint                                 | Description          | Access |
-| ------ | ---------------------------------------- | -------------------- | ------ |
-| GET    | `/api/dashboard/workspace/:workspaceId`  | Workspace dashboard  | All    |
-
-## 🔐 Demo Credentials
-
-| Role    | Email              | Password  |
-| ------- | ------------------ | --------- |
-| Owner   | owner@roots.dev    | Demo@123  |
-| Manager | manager@roots.dev  | Demo@123  |
-| Member  | member@roots.dev   | Demo@123  |
-
-Run `npm run seed` from the `server/` directory to populate the database with demo data including users, a workspace, projects, tasks, comments, milestones, activity logs, and notifications.
+| Method | Endpoint | Description | Access |
+| --- | --- | --- | --- |
+| `GET` | `/api/comments/task/:taskId` | List comments on a task | Member+ |
+| `POST` | `/api/comments/task/:taskId` | Add a comment to a task | Member+ |
+| `DELETE` | `/api/comments/:id` | Delete a comment | Member+ |
+| `GET` | `/api/milestones/project/:projectId` | List project milestones | Member+ |
+| `POST` | `/api/milestones/project/:projectId` | Create a milestone | Member+ |
+| `PUT` | `/api/milestones/:id` | Update milestone details or completion | Member+ |
+| `DELETE` | `/api/milestones/:id` | Delete a milestone | Member+ |
+| `GET` | `/api/activities/workspace/:workspaceId` | Fetch workspace activity feed | Member+ |
+| `GET` | `/api/activities/project/:projectId` | Fetch project activity feed | Member+ |
+| `GET` | `/api/notifications` | Fetch logged-in user notifications | Authenticated |
+| `PATCH` | `/api/notifications/:id/read` | Mark a single notification as read | Authenticated |
+| `PATCH` | `/api/notifications/read-all` | Mark all notifications as read | Authenticated |
+| `GET` | `/api/dashboard/workspace/:workspaceId` | Fetch aggregated workspace dashboard stats | Member+ |
 
 ## 📁 Project Structure
 
-```
-roots/
-├── client/                 # React frontend
+```text
+Roots-YourOwnWorkingTree/
+├── client/
 │   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   │   └── pixel/
+│   │   ├── context/
+│   │   ├── hooks/
+│   │   ├── pages/
+│   │   └── services/
+│   ├── vercel.json
 │   ├── .env.example
 │   └── package.json
-├── server/                 # Express backend
+├── server/
 │   ├── config/
 │   │   └── db.js
 │   ├── controllers/
@@ -237,4 +231,4 @@ roots/
 
 ## 📄 License
 
-This project is built for educational and portfolio purposes.
+Built by Aditya as a Full-Stack Web Development Capstone Project.
