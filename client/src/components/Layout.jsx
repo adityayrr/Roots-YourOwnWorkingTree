@@ -340,7 +340,7 @@ export default function Layout() {
 
         <div className="relative flex-1 overflow-hidden flex flex-col">
           <CaveVinesOverlay variant="adaptive" level={level} />
-          <main className="relative z-10 flex-1 p-4 md:p-6 overflow-y-auto">
+          <main className="relative z-10 flex-1 px-6 md:px-10 lg:px-14 pt-8 pb-6 overflow-y-auto">
             <Outlet />
           </main>
         </div>
