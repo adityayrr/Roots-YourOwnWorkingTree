@@ -164,7 +164,7 @@ export default function ProjectDetailPage() {
                 {project.status}
               </span>
             </div>
-            <h1 className="font-brand text-3xl font-bold text-[#EAEFEA] tracking-wider uppercase">
+            <h1 className="font-brand font-bold text-3xl text-[#EAEFEA] tracking-wider uppercase">
               {project.name}
             </h1>
             <p className="font-mono text-xs text-[#8F9E94] max-w-2xl leading-relaxed">
@@ -251,7 +251,7 @@ export default function ProjectDetailPage() {
       <div className="p-6 rounded-xl bg-[#121614] border border-[#242E28] space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="font-brand text-lg text-[#EAEFEA] tracking-wider uppercase flex items-center gap-2">
+            <h2 className="font-brand font-bold text-lg text-[#EAEFEA] tracking-wide uppercase flex items-center gap-2">
               <Users className="w-4 h-4 text-[#1DB954]" />
               <span>COLLABORATORS</span>
             </h2>

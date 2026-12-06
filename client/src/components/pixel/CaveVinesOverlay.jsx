@@ -1,48 +1,56 @@
-const LEFT_AUTH_VINES = [
-  [0, 0, 14, 2, '#142419'],
-  [0, 2, 10, 2, '#1E3826'],
+const LEFT_AUTH_CANOPY = [
+  [0, 0, 16, 2, '#142419'],
+  [0, 2, 11, 2, '#1E3826'],
   [2, 4, 6, 2, '#2C5237'],
-  [1, 1, 2, 22, '#142419'],
-  [2, 2, 2, 24, '#1E3826'],
-  [1, 6, 1, 3, '#2C5237'],
+  [16, 0, 10, 2, '#142419'],
+  [26, 0, 8, 1, '#142419'],
+  [34, 0, 4, 1, '#1E3826'],
+]
+
+const LEFT_AUTH_STRAND_A = [
+  [1, 2, 2, 21, '#142419'],
+  [2, 3, 2, 23, '#1E3826'],
   [4, 8, 2, 2, '#2C5237'],
   [5, 9, 1, 1, '#3D6E4B'],
   [0, 12, 2, 2, '#2C5237'],
-  [4, 15, 2, 3, '#1E3826'],
-  [5, 16, 1, 2, '#3D6E4B'],
-  [1, 20, 2, 2, '#2C5237'],
+  [4, 16, 2, 3, '#1E3826'],
+  [5, 17, 1, 2, '#3D6E4B'],
+  [1, 21, 2, 2, '#2C5237'],
   [2, 26, 1, 6, '#1E3826'],
   [3, 28, 2, 2, '#2C5237'],
   [2, 32, 1, 3, '#3D6E4B'],
-  [2, 34, 1, 1, '#1DB954'],
-  [7, 0, 2, 16, '#142419'],
-  [8, 2, 2, 16, '#1E3826'],
-  [10, 5, 2, 2, '#2C5237'],
-  [6, 9, 2, 2, '#3D6E4B'],
-  [10, 12, 2, 2, '#2C5237'],
+  [2, 35, 1, 1, '#1DB954'],
+]
+
+const LEFT_AUTH_STRAND_B = [
+  [7, 2, 2, 15, '#142419'],
+  [8, 3, 2, 15, '#1E3826'],
+  [10, 6, 2, 2, '#2C5237'],
+  [6, 10, 2, 2, '#3D6E4B'],
+  [10, 13, 2, 2, '#2C5237'],
   [9, 18, 1, 4, '#2C5237'],
-  [9, 21, 1, 1, '#1DB954'],
-  [15, 0, 10, 2, '#142419'],
+  [9, 22, 1, 1, '#1DB954'],
   [16, 2, 2, 11, '#1E3826'],
   [18, 5, 2, 2, '#2C5237'],
   [15, 8, 1, 2, '#3D6E4B'],
   [16, 13, 1, 3, '#2C5237'],
-  [22, 0, 8, 1, '#142419'],
   [24, 1, 2, 7, '#1E3826'],
   [26, 4, 2, 1, '#3D6E4B'],
   [24, 8, 1, 2, '#2C5237'],
-  [31, 0, 5, 1, '#1E3826'],
-  [33, 1, 1, 4, '#2C5237'],
-  [6, 14, 1, 1, '#1DB954'],
-  [17, 10, 1, 1, '#1DB954'],
 ]
 
-const RIGHT_AUTH_VINES = [
-  [26, 0, 14, 2, '#142419'],
-  [30, 2, 10, 2, '#1E3826'],
+const RIGHT_AUTH_CANOPY = [
+  [24, 0, 16, 2, '#142419'],
+  [29, 2, 11, 2, '#1E3826'],
   [32, 4, 6, 2, '#2C5237'],
-  [37, 1, 2, 24, '#142419'],
-  [36, 2, 2, 26, '#1E3826'],
+  [14, 0, 10, 2, '#142419'],
+  [6, 0, 8, 1, '#142419'],
+  [2, 0, 4, 1, '#1E3826'],
+]
+
+const RIGHT_AUTH_STRAND_A = [
+  [37, 2, 2, 23, '#142419'],
+  [36, 3, 2, 25, '#1E3826'],
   [34, 7, 2, 2, '#2C5237'],
   [33, 8, 1, 1, '#3D6E4B'],
   [38, 13, 2, 2, '#2C5237'],
@@ -53,25 +61,22 @@ const RIGHT_AUTH_VINES = [
   [34, 30, 2, 2, '#2C5237'],
   [36, 34, 1, 2, '#3D6E4B'],
   [36, 36, 1, 1, '#1DB954'],
-  [30, 0, 2, 17, '#142419'],
-  [29, 2, 2, 16, '#1E3826'],
+]
+
+const RIGHT_AUTH_STRAND_B = [
+  [30, 2, 2, 16, '#142419'],
+  [29, 3, 2, 15, '#1E3826'],
   [27, 6, 2, 2, '#2C5237'],
   [31, 10, 2, 2, '#3D6E4B'],
   [27, 13, 2, 2, '#2C5237'],
   [29, 18, 1, 4, '#2C5237'],
-  [29, 21, 1, 1, '#1DB954'],
-  [16, 0, 10, 2, '#142419'],
+  [29, 22, 1, 1, '#1DB954'],
   [21, 2, 2, 10, '#1E3826'],
   [19, 5, 2, 2, '#2C5237'],
   [23, 8, 1, 2, '#3D6E4B'],
   [21, 12, 1, 3, '#2C5237'],
-  [10, 0, 7, 1, '#142419'],
   [13, 1, 2, 6, '#1E3826'],
   [11, 3, 2, 1, '#3D6E4B'],
-  [5, 0, 5, 1, '#1E3826'],
-  [7, 1, 1, 4, '#2C5237'],
-  [22, 9, 1, 1, '#1DB954'],
-  [32, 15, 1, 1, '#1DB954'],
 ]
 
 const BOTTOM_LEFT_LEDGE = [
@@ -128,40 +133,46 @@ const BOTTOM_RIGHT_LEDGE = [
   [13, 9, 1, 1, '#1DB954'],
 ]
 
-const HEADER_VINE_PIXELS = [
-  [0, 0, 160, 1, '#142419'],
-  [4, 1, 6, 1, '#1E3826'],
-  [6, 2, 2, 3, '#1E3826'],
-  [8, 3, 1, 1, '#2C5237'],
-  [7, 5, 1, 1, '#1DB954'],
-  [18, 1, 8, 1, '#1E3826'],
-  [21, 2, 2, 2, '#2C5237'],
-  [22, 4, 1, 1, '#3D6E4B'],
-  [34, 1, 5, 1, '#142419'],
-  [36, 2, 1, 3, '#1E3826'],
-  [35, 3, 1, 1, '#2C5237'],
-  [48, 1, 10, 1, '#1E3826'],
-  [52, 2, 2, 2, '#2C5237'],
-  [54, 3, 1, 2, '#3D6E4B'],
-  [54, 5, 1, 1, '#1DB954'],
-  [68, 1, 6, 1, '#142419'],
-  [70, 2, 2, 2, '#1E3826'],
-  [82, 1, 8, 1, '#1E3826'],
-  [85, 2, 2, 3, '#2C5237'],
-  [84, 3, 1, 1, '#3D6E4B'],
-  [98, 1, 5, 1, '#142419'],
-  [100, 2, 1, 2, '#2C5237'],
-  [112, 1, 9, 1, '#1E3826'],
-  [115, 2, 2, 3, '#2C5237'],
-  [117, 3, 1, 1, '#3D6E4B'],
-  [116, 5, 1, 1, '#1DB954'],
-  [128, 1, 6, 1, '#142419'],
-  [130, 2, 2, 2, '#1E3826'],
-  [142, 1, 8, 1, '#1E3826'],
-  [145, 2, 2, 3, '#2C5237'],
-  [144, 4, 1, 1, '#3D6E4B'],
-  [154, 1, 6, 1, '#142419'],
-  [156, 2, 2, 2, '#2C5237'],
+const HEADER_LEFT_CANOPY = [
+  [0, 0, 18, 2, '#142419'],
+  [0, 2, 10, 1, '#1E3826'],
+  [18, 0, 10, 1, '#142419'],
+  [28, 0, 6, 1, '#1E3826'],
+]
+
+const HEADER_LEFT_SWAY = [
+  [2, 2, 2, 10, '#142419'],
+  [3, 3, 2, 11, '#1E3826'],
+  [1, 6, 2, 2, '#2C5237'],
+  [5, 8, 2, 2, '#3D6E4B'],
+  [3, 14, 1, 2, '#2C5237'],
+  [3, 16, 1, 1, '#1DB954'],
+  [9, 2, 2, 6, '#1E3826'],
+  [11, 4, 1, 2, '#2C5237'],
+  [10, 8, 1, 2, '#3D6E4B'],
+  [16, 1, 2, 4, '#1E3826'],
+  [18, 3, 1, 1, '#2C5237'],
+]
+
+const HEADER_RIGHT_CANOPY = [
+  [24, 0, 18, 2, '#142419'],
+  [32, 2, 10, 1, '#1E3826'],
+  [14, 0, 10, 1, '#142419'],
+  [8, 0, 6, 1, '#1E3826'],
+]
+
+const HEADER_RIGHT_SWAY = [
+  [38, 2, 2, 10, '#142419'],
+  [37, 3, 2, 11, '#1E3826'],
+  [39, 6, 2, 2, '#2C5237'],
+  [35, 8, 2, 2, '#3D6E4B'],
+  [37, 14, 1, 2, '#2C5237'],
+  [37, 16, 1, 1, '#1DB954'],
+  [31, 2, 2, 6, '#1E3826'],
+  [30, 4, 1, 2, '#2C5237'],
+  [31, 8, 1, 2, '#3D6E4B'],
+  [24, 1, 2, 4, '#1E3826'],
+  [23, 3, 1, 1, '#2C5237'],
 ]
 
 function renderPixels(pixels) {
@@ -174,16 +185,35 @@ export default function CaveVinesOverlay({ variant = 'auth', className = '' }) {
   if (variant === 'header') {
     return (
       <div
-        className={`pointer-events-none select-none overflow-hidden w-full h-5 ${className}`}
+        className={`pointer-events-none select-none absolute top-0 left-0 right-0 z-10 flex items-start justify-between overflow-hidden ${className}`}
         aria-hidden="true"
       >
         <svg
-          viewBox="0 0 160 6"
-          className="w-full h-full"
-          preserveAspectRatio="none"
+          viewBox="0 0 42 18"
+          className="w-28 sm:w-36 h-11 opacity-90"
           shapeRendering="crispEdges"
         >
-          {renderPixels(HEADER_VINE_PIXELS)}
+          {renderPixels(HEADER_LEFT_CANOPY)}
+          <g
+            className="animate-vine-sway"
+            style={{ transformBox: 'fill-box', transformOrigin: 'top center' }}
+          >
+            {renderPixels(HEADER_LEFT_SWAY)}
+          </g>
+        </svg>
+
+        <svg
+          viewBox="0 0 42 18"
+          className="w-28 sm:w-36 h-11 opacity-90"
+          shapeRendering="crispEdges"
+        >
+          {renderPixels(HEADER_RIGHT_CANOPY)}
+          <g
+            className="animate-vine-sway-slow"
+            style={{ transformBox: 'fill-box', transformOrigin: 'top center' }}
+          >
+            {renderPixels(HEADER_RIGHT_SWAY)}
+          </g>
         </svg>
       </div>
     )
@@ -199,7 +229,19 @@ export default function CaveVinesOverlay({ variant = 'auth', className = '' }) {
         className="absolute top-0 left-0 w-56 h-56 sm:w-80 sm:h-80 opacity-90"
         shapeRendering="crispEdges"
       >
-        {renderPixels(LEFT_AUTH_VINES)}
+        {renderPixels(LEFT_AUTH_CANOPY)}
+        <g
+          className="animate-vine-sway"
+          style={{ transformBox: 'fill-box', transformOrigin: 'top center' }}
+        >
+          {renderPixels(LEFT_AUTH_STRAND_A)}
+        </g>
+        <g
+          className="animate-vine-sway-slow"
+          style={{ transformBox: 'fill-box', transformOrigin: 'top center' }}
+        >
+          {renderPixels(LEFT_AUTH_STRAND_B)}
+        </g>
       </svg>
 
       <svg
@@ -207,7 +249,19 @@ export default function CaveVinesOverlay({ variant = 'auth', className = '' }) {
         className="absolute top-0 right-0 w-56 h-56 sm:w-80 sm:h-80 opacity-90"
         shapeRendering="crispEdges"
       >
-        {renderPixels(RIGHT_AUTH_VINES)}
+        {renderPixels(RIGHT_AUTH_CANOPY)}
+        <g
+          className="animate-vine-sway-slow"
+          style={{ transformBox: 'fill-box', transformOrigin: 'top center' }}
+        >
+          {renderPixels(RIGHT_AUTH_STRAND_A)}
+        </g>
+        <g
+          className="animate-vine-sway"
+          style={{ transformBox: 'fill-box', transformOrigin: 'top center' }}
+        >
+          {renderPixels(RIGHT_AUTH_STRAND_B)}
+        </g>
       </svg>
 
       <svg
@@ -225,6 +279,23 @@ export default function CaveVinesOverlay({ variant = 'auth', className = '' }) {
       >
         {renderPixels(BOTTOM_RIGHT_LEDGE)}
       </svg>
+
+      <span
+        className="absolute w-[3px] h-[3px] bg-[#1DB954] animate-spore-float"
+        style={{ left: '8%', top: '26%', animationDelay: '0s', animationDuration: '5.2s' }}
+      />
+      <span
+        className="absolute w-[2px] h-[2px] bg-[#1DB954] animate-spore-float"
+        style={{ left: '91%', top: '24%', animationDelay: '1.8s', animationDuration: '4.8s' }}
+      />
+      <span
+        className="absolute w-[2px] h-[2px] bg-[#1DB954] animate-spore-float"
+        style={{ left: '12%', top: '76%', animationDelay: '2.6s', animationDuration: '5.6s' }}
+      />
+      <span
+        className="absolute w-[3px] h-[3px] bg-[#1DB954] animate-spore-float"
+        style={{ left: '87%', top: '74%', animationDelay: '0.9s', animationDuration: '5s' }}
+      />
     </div>
   )
 }

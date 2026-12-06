@@ -72,7 +72,7 @@ export default function LoginPage() {
 
         <div className="text-center mb-6">
           <Link to="/" className="inline-block group">
-            <h1 className="font-brand text-4xl tracking-[0.25em] text-[#1DB954] group-hover:text-[#1ED760] transition">
+            <h1 className="font-brand font-extrabold text-4xl tracking-[0.25em] text-[#1DB954] group-hover:text-[#1ED760] transition">
               · ROOTS ·
             </h1>
           </Link>
@@ -164,7 +164,7 @@ export default function LoginPage() {
               >
                 <PixelAvatar seed={demo.seed} role={demo.role} size={20} />
                 <span className="font-medium">{demo.label}</span>
-                <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#1DB954] border-2 border-[#121614]" />
+                <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#1DB954] border-2 border-[#121614] animate-dot-pulse" />
               </button>
             ))}
           </div>

@@ -180,7 +180,7 @@ export default function MilestonesPage() {
     <div className="max-w-4xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#242E28]">
         <div>
-          <h1 className="font-brand text-2xl font-bold tracking-wider uppercase text-[#EAEFEA]">
+          <h1 className="font-brand font-bold text-3xl tracking-wider uppercase text-[#EAEFEA]">
             MILESTONES & RELEASES
           </h1>
           <p className="font-mono text-xs text-[#8F9E94] mt-1">
@@ -263,11 +263,11 @@ export default function MilestonesPage() {
                 )}
               </button>
 
-              <div className="p-5 rounded-xl bg-[#161B18] border border-[#242E28] hover:border-[#1DB954]/45 transition space-y-3">
+              <div className="p-5 rounded-xl bg-[#161B18] border border-[#242E28] hover:-translate-y-0.5 hover:border-[#1DB954]/50 transition-all duration-150 space-y-3">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1 min-w-0">
                     <h3
-                      className={`font-brand text-lg tracking-wider uppercase transition ${
+                      className={`font-brand font-bold text-lg tracking-wide uppercase transition ${
                         m.isCompleted
                           ? 'text-[#1DB954]'
                           : 'text-[#EAEFEA]'

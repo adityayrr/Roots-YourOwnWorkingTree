@@ -87,7 +87,7 @@ export default function ProjectsPage() {
     <div className="max-w-7xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#242E28]">
         <div>
-          <h1 className="font-brand text-2xl font-bold tracking-wider uppercase text-[#EAEFEA]">
+          <h1 className="font-brand font-bold text-3xl tracking-wider uppercase text-[#EAEFEA]">
             PROJECTS
           </h1>
           <p className="font-mono text-xs text-[#8F9E94] mt-1">
@@ -137,7 +137,7 @@ export default function ProjectsPage() {
           {filteredProjects.map((p) => (
             <div
               key={p._id}
-              className="p-5 rounded-xl bg-[#161B18] border border-[#242E28] hover:border-[#1DB954]/45 transition flex flex-col justify-between group"
+              className="p-5 rounded-xl bg-[#161B18] border border-[#242E28] hover:-translate-y-0.5 hover:border-[#1DB954]/50 transition-all duration-150 flex flex-col justify-between group"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
@@ -159,7 +159,7 @@ export default function ProjectsPage() {
 
                 <Link
                   to={`/projects/${p._id}/board`}
-                  className="block font-brand text-xl text-[#EAEFEA] group-hover:text-[#1DB954] transition tracking-wide uppercase mb-2"
+                  className="block font-brand font-bold text-xl text-[#EAEFEA] group-hover:text-[#1DB954] transition tracking-wide uppercase mb-2"
                 >
                   {p.name}
                 </Link>

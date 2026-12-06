@@ -31,8 +31,6 @@ const TERRARIUM_PIXELS = [
   [10, 11, 1, 2, '#3D6E4B'],
   [13, 10, 1, 2, '#3D6E4B'],
   [11, 10, 2, 1, '#1DB954'],
-  [16, 11, 1, 1, '#1DB954'],
-  [8, 13, 1, 1, '#1DB954'],
 ]
 
 function TerrariumSvg({ className = '' }) {
@@ -45,6 +43,23 @@ function TerrariumSvg({ className = '' }) {
       {TERRARIUM_PIXELS.map(([x, y, w, h, fill], idx) => (
         <rect key={idx} x={x} y={y} width={w} height={h} fill={fill} />
       ))}
+      <rect
+        x="16"
+        y="12"
+        width="1"
+        height="1"
+        fill="#1DB954"
+        className="animate-spore-float"
+      />
+      <rect
+        x="8"
+        y="14"
+        width="1"
+        height="1"
+        fill="#1DB954"
+        className="animate-spore-float"
+        style={{ animationDelay: '2.2s' }}
+      />
     </svg>
   )
 }
@@ -64,11 +79,11 @@ export default function MossTerrarium({ variant = 'sidebar', onlineCount = 0 }) 
         <TerrariumSvg className="w-9 h-10" />
       </div>
       <div className="min-w-0 flex-1">
-        <div className="font-brand text-xs tracking-wider text-[#EAEFEA] uppercase truncate">
+        <div className="font-brand font-bold text-xs tracking-wider text-[#EAEFEA] uppercase truncate">
           TERRARIUM
         </div>
         <div className="mt-1.5 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#1DB954]/15 border border-[#1DB954]/40 text-[10px] font-mono text-[#1DB954] font-medium">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#1DB954] shrink-0" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#1DB954] animate-dot-pulse shrink-0" />
           <span>{onlineCount} online</span>
         </div>
       </div>

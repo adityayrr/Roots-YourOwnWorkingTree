@@ -108,7 +108,7 @@ export default function TeamPage() {
     <div className="max-w-5xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#242E28]">
         <div>
-          <h1 className="font-brand text-2xl font-bold tracking-wider uppercase text-[#EAEFEA]">
+          <h1 className="font-brand font-bold text-3xl tracking-wider uppercase text-[#EAEFEA]">
             TEAM & COLLABORATORS
           </h1>
           <p className="font-mono text-xs text-[#8F9E94] mt-1">
@@ -143,7 +143,7 @@ export default function TeamPage() {
 
       <div className="p-5 rounded-xl bg-[#121614] border border-[#242E28] space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-[#242E28]">
-          <h2 className="font-brand text-lg text-[#EAEFEA] tracking-wider uppercase flex items-center gap-2">
+          <h2 className="font-brand font-bold text-lg text-[#EAEFEA] tracking-wide uppercase flex items-center gap-2">
             <Users className="w-4 h-4 text-[#1DB954]" />
             <span>MEMBER ROSTER ({members.length})</span>
           </h2>

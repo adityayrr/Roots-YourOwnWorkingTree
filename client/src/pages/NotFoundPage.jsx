@@ -13,11 +13,11 @@ export default function NotFoundPage() {
           <MossTerrarium variant="emblem" />
         </div>
 
-        <h1 className="font-brand text-7xl font-bold tracking-widest text-[#1DB954] mb-2">
+        <h1 className="font-brand font-extrabold text-7xl tracking-widest text-[#1DB954] mb-2">
           404
         </h1>
 
-        <h2 className="font-brand text-xl text-[#EAEFEA] mb-3 tracking-wider uppercase">
+        <h2 className="font-brand font-bold text-xl text-[#EAEFEA] mb-3 tracking-wider uppercase">
           LOST IN THE CAVERN
         </h2>
 

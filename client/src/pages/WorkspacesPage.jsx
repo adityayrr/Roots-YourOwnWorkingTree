@@ -8,7 +8,10 @@ import {
   Check,
   KeyRound,
   Loader2,
+  Users,
+  FolderKanban,
 } from 'lucide-react'
+import { useAuth } from '../context/AuthContext'
 import { useWorkspace } from '../context/WorkspaceContext'
 import api from '../services/api'
 import Modal from '../components/Modal'
@@ -48,10 +51,52 @@ function MossTopStrip() {
   )
 }
 
+function PixelMossCorner({ side = 'left' }) {
+  const pixels =
+    side === 'left'
+      ? [
+          [0, 0, 10, 2, '#1E3826'],
+          [0, 2, 6, 2, '#2C5237'],
+          [0, 4, 2, 6, '#142419'],
+          [2, 4, 2, 4, '#2C5237'],
+          [6, 2, 2, 2, '#3D6E4B'],
+          [2, 8, 1, 2, '#1DB954'],
+          [8, 0, 4, 1, '#3D6E4B'],
+        ]
+      : [
+          [6, 0, 10, 2, '#1E3826'],
+          [10, 2, 6, 2, '#2C5237'],
+          [14, 4, 2, 6, '#142419'],
+          [12, 4, 2, 4, '#2C5237'],
+          [8, 2, 2, 2, '#3D6E4B'],
+          [13, 8, 1, 2, '#1DB954'],
+          [4, 0, 4, 1, '#3D6E4B'],
+        ]
+
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      shapeRendering="crispEdges"
+      className={`pointer-events-none absolute top-1.5 ${
+        side === 'left' ? 'left-0' : 'right-0'
+      }`}
+      aria-hidden="true"
+    >
+      {pixels.map(([x, y, w, h, fill], idx) => (
+        <rect key={idx} x={x} y={y} width={w} height={h} fill={fill} />
+      ))}
+    </svg>
+  )
+}
+
 export default function WorkspacesPage() {
+  const { user } = useAuth()
   const { activeWorkspace, setActiveWorkspace, workspaces, fetchWorkspaces } =
     useWorkspace()
   const [loading, setLoading] = useState(true)
+  const [workspaceMeta, setWorkspaceMeta] = useState({})
   const [createModalOpen, setCreateModalOpen] = useState(false)
   const [joinModalOpen, setJoinModalOpen] = useState(false)
   const [name, setName] = useState('')
@@ -62,9 +107,59 @@ export default function WorkspacesPage() {
   const { showToast } = useToast()
   const navigate = useNavigate()
 
+  const currentUserId = user?._id || user?.id
+
   useEffect(() => {
     fetchWorkspaces().finally(() => setLoading(false))
   }, [])
+
+  useEffect(() => {
+    if (!workspaces || workspaces.length === 0) return
+    let mounted = true
+
+    const loadSummaries = async () => {
+      const entries = await Promise.all(
+        workspaces.map(async (ws) => {
+          try {
+            const [memRes, projRes] = await Promise.all([
+              api.get(`/workspaces/${ws._id}/members`).catch(() => ({ data: [] })),
+              api.get(`/projects/workspace/${ws._id}`).catch(() => ({ data: [] })),
+            ])
+            const members = memRes.data || []
+            const projects = projRes.data || []
+            const me = members.find(
+              (m) => (m.userId?._id || m.userId) === currentUserId
+            )
+            return [
+              ws._id,
+              {
+                memberCount: members.length,
+                projectCount: projects.length,
+                role:
+                  me?.role ||
+                  (ws.ownerId === currentUserId ? 'owner' : 'member'),
+              },
+            ]
+          } catch {
+            return [ws._id, { memberCount: 0, projectCount: 0, role: 'member' }]
+          }
+        })
+      )
+
+      if (mounted) {
+        const next = {}
+        entries.forEach(([id, info]) => {
+          next[id] = info
+        })
+        setWorkspaceMeta(next)
+      }
+    }
+
+    loadSummaries()
+    return () => {
+      mounted = false
+    }
+  }, [workspaces, currentUserId])
 
   const handleSelect = (workspace) => {
     setActiveWorkspace(workspace)
@@ -124,7 +219,7 @@ export default function WorkspacesPage() {
     <div className="max-w-5xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#242E28]">
         <div>
-          <h1 className="font-brand text-2xl font-bold tracking-wider uppercase text-[#EAEFEA]">
+          <h1 className="font-brand font-bold text-3xl tracking-wider uppercase text-[#EAEFEA]">
             WORKSPACES
           </h1>
           <p className="font-mono text-xs text-[#8F9E94] mt-1">
@@ -163,17 +258,24 @@ export default function WorkspacesPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {workspaces.map((ws) => {
             const isCurrent = activeWorkspace?._id === ws._id
+            const meta = workspaceMeta[ws._id]
             return (
               <div
                 key={ws._id}
                 onClick={() => handleSelect(ws)}
-                className={`group rounded-xl bg-[#161B18] border overflow-hidden transition-colors cursor-pointer flex flex-col justify-between ${
+                className={`group relative rounded-xl bg-[#161B18] border overflow-hidden transition-all duration-150 hover:-translate-y-0.5 cursor-pointer flex flex-col justify-between ${
                   isCurrent
                     ? 'border-[#1DB954]/60'
                     : 'border-[#242E28] hover:border-[#1DB954]/45'
                 }`}
               >
                 <MossTopStrip />
+                {isCurrent && (
+                  <>
+                    <PixelMossCorner side="left" />
+                    <PixelMossCorner side="right" />
+                  </>
+                )}
 
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
@@ -183,18 +285,42 @@ export default function WorkspacesPage() {
                       </div>
                       {isCurrent && (
                         <span className="inline-flex items-center gap-1.5 text-[10px] uppercase font-mono px-2.5 py-0.5 rounded-full bg-[#1DB954]/15 border border-[#1DB954]/45 text-[#1DB954] font-semibold">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#1DB954]" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#1DB954] animate-dot-pulse" />
                           Active
                         </span>
                       )}
                     </div>
 
-                    <h3 className="font-brand text-xl tracking-wide text-[#EAEFEA] group-hover:text-[#1DB954] transition mb-1.5">
+                    <h3 className="font-brand font-bold text-xl tracking-wide text-[#EAEFEA] group-hover:text-[#1DB954] transition mb-1.5">
                       {ws.name}
                     </h3>
-                    <p className="font-mono text-xs text-[#8F9E94] line-clamp-2 mb-5 leading-relaxed">
+                    <p className="font-mono text-xs text-[#8F9E94] line-clamp-2 mb-4 leading-relaxed">
                       {ws.description || 'No description provided.'}
                     </p>
+
+                    {meta && (
+                      <div className="flex flex-wrap items-center gap-1.5 mb-4 font-mono text-[10px]">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#121614] border border-[#242E28] text-[#8F9E94]">
+                          <Users className="w-3 h-3 text-[#1DB954]" />
+                          {meta.memberCount} member{meta.memberCount !== 1 ? 's' : ''}
+                        </span>
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#121614] border border-[#242E28] text-[#8F9E94]">
+                          <FolderKanban className="w-3 h-3 text-[#1DB954]" />
+                          {meta.projectCount} project{meta.projectCount !== 1 ? 's' : ''}
+                        </span>
+                        <span
+                          className={`uppercase px-2 py-0.5 rounded-full border font-semibold ${
+                            meta.role === 'owner'
+                              ? 'border-[#1DB954]/45 text-[#1DB954] bg-[#1DB954]/10'
+                              : meta.role === 'manager'
+                              ? 'border-[#9E8242]/45 text-[#D4B86A] bg-[#9E8242]/15'
+                              : 'border-[#5C6B63]/45 text-[#8E9F95] bg-[#5C6B63]/15'
+                          }`}
+                        >
+                          {meta.role}
+                        </span>
+                      </div>
+                    )}
                   </div>
 
                   <div className="space-y-3">
@@ -244,12 +370,12 @@ export default function WorkspacesPage() {
           <button
             type="button"
             onClick={() => setCreateModalOpen(true)}
-            className="min-h-[240px] rounded-xl border-2 border-dashed border-[#242E28] hover:border-[#1DB954]/55 bg-[#121614]/60 hover:bg-[#161B18] p-6 flex flex-col items-center justify-center text-center transition group"
+            className="min-h-[260px] rounded-xl border-2 border-dashed border-[#242E28] hover:border-[#1DB954]/55 bg-[#121614]/60 hover:bg-[#161B18] p-6 flex flex-col items-center justify-center text-center transition group"
           >
             <div className="w-11 h-11 rounded-xl bg-[#161B18] border border-[#242E28] group-hover:border-[#1DB954]/45 flex items-center justify-center text-[#1DB954] mb-3 transition">
               <Plus className="w-5 h-5" />
             </div>
-            <span className="font-brand text-lg tracking-wider uppercase text-[#EAEFEA] group-hover:text-[#1DB954] transition">
+            <span className="font-brand font-bold text-lg tracking-wider uppercase text-[#EAEFEA] group-hover:text-[#1DB954] transition">
               + Create Workspace
             </span>
             <span className="font-mono text-[11px] text-[#8F9E94] mt-1 max-w-[200px]">

@@ -12,9 +12,124 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  h1, h2, h3, .font-brand {
-    font-family: 'DotGothic16', monospace;
+  h1, h2, h3 {
+    font-family: "Doto", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-variation-settings: "ROND" 0;
     letter-spacing: 0.04em;
+  }
+}
+
+.font-brand {
+  font-family: "Doto", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-variation-settings: "ROND" 0;
+}
+
+.cave-alcove-window {
+  min-height: 190px;
+}
+
+@media (max-height: 760px) {
+  .cave-alcove-window {
+    min-height: 112px;
+  }
+}
+
+@keyframes vineSway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(1.5deg);
+  }
+  68% {
+    transform: rotate(-1deg);
+  }
+}
+
+@keyframes sporeFloat {
+  0% {
+    transform: translateY(0px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+}
+
+@keyframes sporeBurst {
+  0% {
+    transform: translate(0px, 0px);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx, 0px), -22px);
+    opacity: 0;
+  }
+}
+
+@keyframes spiritBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes dotPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.animate-vine-sway {
+  animation: vineSway 7s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.animate-vine-sway-slow {
+  animation: vineSway 8.5s ease-in-out -2.8s infinite;
+  transform-origin: top center;
+}
+
+.animate-spore-float {
+  animation: sporeFloat 5s ease-in-out infinite;
+}
+
+.animate-spore-burst {
+  animation: sporeBurst 1.8s ease-out forwards;
+}
+
+.animate-spirit-bob {
+  animation: spiritBob 2.4s steps(2, end) infinite;
+}
+
+.animate-dot-pulse {
+  animation: dotPulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-vine-sway,
+  .animate-vine-sway-slow,
+  .animate-spore-float,
+  .animate-spore-burst,
+  .animate-spirit-bob,
+  .animate-dot-pulse {
+    animation: none !important;
   }
 }
 

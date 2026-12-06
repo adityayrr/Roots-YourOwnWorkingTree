@@ -127,7 +127,7 @@ export default function CalendarPage() {
     <div className="max-w-6xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#242E28]">
         <div>
-          <h1 className="font-brand text-2xl font-bold tracking-wider uppercase text-[#EAEFEA]">
+          <h1 className="font-brand font-bold text-3xl tracking-wider uppercase text-[#EAEFEA]">
             CALENDAR SCHEDULE
           </h1>
           <p className="font-mono text-xs text-[#8F9E94] mt-1">
@@ -143,7 +143,7 @@ export default function CalendarPage() {
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className="font-brand text-base tracking-wider uppercase text-[#1DB954] min-w-[140px] text-center">
+            <span className="font-brand font-bold text-base tracking-wider uppercase text-[#1DB954] min-w-[140px] text-center">
               {monthNames[month]} {year}
             </span>
             <button

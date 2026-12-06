@@ -104,7 +104,7 @@ export default function DashboardPage() {
     <div className="space-y-8 max-w-7xl mx-auto">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#242E28]">
         <div>
-          <h1 className="font-brand text-2xl font-bold tracking-wider uppercase text-[#EAEFEA]">
+          <h1 className="font-brand font-bold text-3xl tracking-wider uppercase text-[#EAEFEA]">
             WORKSPACE DASHBOARD
           </h1>
           <p className="font-mono text-xs text-[#8F9E94] mt-1">
@@ -131,13 +131,13 @@ export default function DashboardPage() {
             <Link
               key={i}
               to={card.link}
-              className="p-5 rounded-xl bg-[#161B18] border border-[#242E28] hover:border-[#1DB954]/45 transition flex items-center justify-between group"
+              className="p-5 rounded-xl bg-[#161B18] border border-[#242E28] hover:-translate-y-0.5 hover:border-[#1DB954]/50 transition-all duration-150 flex items-center justify-between group"
             >
               <div>
                 <div className="text-[11px] font-mono uppercase tracking-wider text-[#8F9E94] mb-1.5">
                   {card.label}
                 </div>
-                <div className="font-brand text-4xl text-[#EAEFEA] tracking-wider">
+                <div className="font-brand font-extrabold text-4xl text-[#EAEFEA] tracking-wider">
                   {card.value}
                 </div>
               </div>
@@ -155,7 +155,7 @@ export default function DashboardPage() {
         <div className="lg:col-span-2 space-y-6">
           <div className="p-5 rounded-xl bg-[#121614] border border-[#242E28] space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-[#242E28]">
-              <h2 className="font-brand text-lg text-[#EAEFEA] tracking-wider uppercase flex items-center gap-2">
+              <h2 className="font-brand font-bold text-lg text-[#EAEFEA] tracking-wide uppercase flex items-center gap-2">
                 <FolderKanban className="w-4 h-4 text-[#1DB954]" />
                 <span>PROJECT PROGRESS</span>
               </h2>
@@ -182,7 +182,7 @@ export default function DashboardPage() {
                     <div className="flex items-center justify-between gap-3">
                       <Link
                         to={`/projects/${proj._id}/board`}
-                        className="font-brand text-base text-[#EAEFEA] hover:text-[#1DB954] transition tracking-wide uppercase"
+                        className="font-brand font-bold text-base text-[#EAEFEA] hover:text-[#1DB954] transition tracking-wide uppercase"
                       >
                         {proj.name}
                       </Link>
@@ -207,7 +207,7 @@ export default function DashboardPage() {
 
           <div className="p-5 rounded-xl bg-[#121614] border border-[#242E28] space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-[#242E28]">
-              <h2 className="font-brand text-lg text-[#EAEFEA] tracking-wider uppercase flex items-center gap-2">
+              <h2 className="font-brand font-bold text-lg text-[#EAEFEA] tracking-wide uppercase flex items-center gap-2">
                 <CheckSquare className="w-4 h-4 text-[#1DB954]" />
                 <span>TASKS ASSIGNED TO ME</span>
               </h2>
@@ -226,7 +226,7 @@ export default function DashboardPage() {
                   <Link
                     key={task._id}
                     to={task.projectId?._id ? `/projects/${task.projectId._id}/board` : '/projects'}
-                    className="p-3.5 rounded-lg bg-[#161B18] border border-[#242E28] hover:border-[#1DB954]/45 transition flex items-center justify-between gap-4 font-mono text-xs"
+                    className="p-3.5 rounded-lg bg-[#161B18] border border-[#242E28] hover:-translate-y-0.5 hover:border-[#1DB954]/50 transition-all duration-150 flex items-center justify-between gap-4 font-mono text-xs"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <PriorityBadge priority={task.priority} />
@@ -253,7 +253,7 @@ export default function DashboardPage() {
 
         <div className="space-y-6">
           <div className="p-5 rounded-xl bg-[#121614] border border-[#242E28] space-y-4">
-            <h2 className="font-brand text-lg text-[#EAEFEA] tracking-wider uppercase flex items-center gap-2 pb-3 border-b border-[#242E28]">
+            <h2 className="font-brand font-bold text-lg text-[#EAEFEA] tracking-wide uppercase flex items-center gap-2 pb-3 border-b border-[#242E28]">
               <CalendarIcon className="w-4 h-4 text-[#1DB954]" />
               <span>UPCOMING DEADLINES</span>
             </h2>
@@ -289,7 +289,7 @@ export default function DashboardPage() {
 
           <div className="p-5 rounded-xl bg-[#121614] border border-[#242E28] space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-[#242E28]">
-              <h2 className="font-brand text-lg text-[#EAEFEA] tracking-wider uppercase flex items-center gap-2">
+              <h2 className="font-brand font-bold text-lg text-[#EAEFEA] tracking-wide uppercase flex items-center gap-2">
                 <Activity className="w-4 h-4 text-[#1DB954]" />
                 <span>RECENT ACTIVITY</span>
               </h2>

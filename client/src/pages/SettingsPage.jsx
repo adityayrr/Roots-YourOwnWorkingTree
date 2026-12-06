@@ -89,7 +89,7 @@ export default function SettingsPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       <div className="pb-4 border-b border-[#242E28]">
-        <h1 className="font-brand text-2xl font-bold tracking-wider uppercase text-[#EAEFEA]">
+        <h1 className="font-brand font-bold text-3xl tracking-wider uppercase text-[#EAEFEA]">
           ACCOUNT SETTINGS
         </h1>
         <p className="font-mono text-xs text-[#8F9E94] mt-1">
@@ -101,7 +101,7 @@ export default function SettingsPage() {
         <div className="p-6 rounded-xl bg-[#121614] border border-[#242E28] space-y-5">
           <div className="flex items-center gap-2 border-b border-[#242E28] pb-3">
             <User className="w-4 h-4 text-[#1DB954]" />
-            <h2 className="font-brand text-base text-[#EAEFEA] tracking-wider uppercase">
+            <h2 className="font-brand font-bold text-base text-[#EAEFEA] tracking-wide uppercase">
               MINER PROFILE
             </h2>
           </div>
@@ -200,7 +200,7 @@ export default function SettingsPage() {
         <div className="p-6 rounded-xl bg-[#121614] border border-[#242E28] space-y-5">
           <div className="flex items-center gap-2 border-b border-[#242E28] pb-3">
             <Lock className="w-4 h-4 text-[#1DB954]" />
-            <h2 className="font-brand text-base text-[#EAEFEA] tracking-wider uppercase">
+            <h2 className="font-brand font-bold text-base text-[#EAEFEA] tracking-wide uppercase">
               SECURITY & PASSWORD
             </h2>
           </div>

@@ -179,7 +179,7 @@ export default function PixelAvatar({
         ))}
       </svg>
       {isOnline && (
-        <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-[#1DB954] border-2 border-[#111513] rounded-full" />
+        <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-[#1DB954] border-2 border-[#111513] rounded-full animate-dot-pulse" />
       )}
     </div>
   )

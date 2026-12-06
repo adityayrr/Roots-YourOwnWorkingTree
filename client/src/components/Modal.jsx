@@ -10,7 +10,7 @@ export default function Modal({ isOpen, onClose, title, maxWidth = 'max-w-lg', c
         className={`relative bg-[#121614] border border-[#242E28] rounded-xl w-full ${maxWidth} p-6 max-h-[90vh] overflow-y-auto`}
       >
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#242E28]">
-          <h2 className="text-lg font-brand uppercase tracking-wider text-[#EAEFEA]">
+          <h2 className="text-lg font-brand font-bold uppercase tracking-wider text-[#EAEFEA]">
             {title}
           </h2>
           <button

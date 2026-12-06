@@ -15,7 +15,7 @@ export default function EmptyState({
       <div className="w-14 h-14 rounded-xl bg-[#161B18] border border-[#242E28] flex items-center justify-center mb-4">
         <Icon size={24} className="text-[#1DB954]" />
       </div>
-      <h3 className="text-lg font-brand uppercase tracking-wider text-[#EAEFEA] mb-2">
+      <h3 className="text-lg font-brand font-bold uppercase tracking-wider text-[#EAEFEA] mb-2">
         {title}
       </h3>
       {description && (

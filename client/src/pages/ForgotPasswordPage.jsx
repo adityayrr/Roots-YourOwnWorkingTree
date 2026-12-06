@@ -45,7 +45,7 @@ export default function ForgotPasswordPage() {
 
         <div className="text-center mb-6">
           <Link to="/" className="inline-block group">
-            <h1 className="font-brand text-4xl tracking-[0.25em] text-[#1DB954] group-hover:text-[#1ED760] transition">
+            <h1 className="font-brand font-extrabold text-4xl tracking-[0.25em] text-[#1DB954] group-hover:text-[#1ED760] transition">
               · ROOTS ·
             </h1>
           </Link>

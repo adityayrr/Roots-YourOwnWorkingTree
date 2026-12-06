@@ -29,7 +29,7 @@ export default {
         mossBright: '#3D6E4B'
       },
       fontFamily: {
-        brand: ['DotGothic16', 'monospace'],
+        brand: ['"Doto"', 'sans-serif'],
         body: ['JetBrains Mono', 'monospace'],
         mono: ['JetBrains Mono', 'monospace']
       }

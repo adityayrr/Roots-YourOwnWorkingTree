@@ -47,7 +47,7 @@ export default function LandingPage() {
 
       <header className="relative z-10 max-w-6xl mx-auto w-full px-6 py-6 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <span className="font-brand text-2xl sm:text-3xl tracking-[0.22em] text-[#1DB954]">
+          <span className="font-brand font-extrabold text-2xl sm:text-3xl tracking-[0.22em] text-[#1DB954]">
             · ROOTS ·
           </span>
           <span className="hidden sm:inline-block text-[10px] font-mono text-[#8F9E94] uppercase tracking-wider px-2 py-0.5 rounded bg-[#161B18] border border-[#242E28]">
@@ -77,11 +77,11 @@ export default function LandingPage() {
         </div>
 
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#121614] border border-[#242E28] text-[11px] font-mono text-[#8F9E94] mb-6">
-          <span className="w-2 h-2 rounded-full bg-[#1DB954]" />
+          <span className="w-2 h-2 rounded-full bg-[#1DB954] animate-dot-pulse" />
           <span>MATTE OVERGROWN CAVE WORKSPACE</span>
         </div>
 
-        <h1 className="font-brand text-4xl sm:text-6xl md:text-7xl tracking-wider text-[#EAEFEA] max-w-4xl leading-tight mb-6 uppercase">
+        <h1 className="font-brand font-extrabold text-4xl sm:text-6xl md:text-7xl tracking-wider text-[#EAEFEA] max-w-4xl leading-tight mb-6 uppercase">
           DEEP UNDERGROUND <br />
           <span className="text-[#1DB954]">PROJECT COLLABORATION</span>
         </h1>
@@ -116,7 +116,7 @@ export default function LandingPage() {
               <PixelAvatar seed="rohan" role="member" size={32} showOnlineDot={true} />
             </div>
             <div className="text-left">
-              <div className="font-brand text-sm text-[#EAEFEA] uppercase tracking-wider">
+              <div className="font-brand font-bold text-sm text-[#EAEFEA] uppercase tracking-wider">
                 CAVERN STUDIO · MOSS-492
               </div>
               <div className="font-mono text-[11px] text-[#8F9E94]">
@@ -133,12 +133,12 @@ export default function LandingPage() {
             return (
               <div
                 key={i}
-                className="p-5 rounded-xl bg-[#161B18] border border-[#242E28] hover:border-[#1DB954]/45 transition group"
+                className="p-5 rounded-xl bg-[#161B18] border border-[#242E28] hover:-translate-y-0.5 hover:border-[#1DB954]/45 transition-all duration-150 group"
               >
                 <div className="w-9 h-9 rounded-lg bg-[#121614] border border-[#242E28] flex items-center justify-center text-[#1DB954] mb-4">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h2 className="font-brand text-lg text-[#EAEFEA] mb-2 tracking-wide">
+                <h2 className="font-brand font-bold text-lg text-[#EAEFEA] mb-2 tracking-wide">
                   {f.title}
                 </h2>
                 <p className="font-mono text-xs text-[#8F9E94] leading-relaxed">

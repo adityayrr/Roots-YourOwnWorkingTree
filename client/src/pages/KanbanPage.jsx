@@ -29,6 +29,33 @@ import PixelAvatar from '../components/pixel/PixelAvatar'
 import XpProgressBar from '../components/pixel/XpProgressBar'
 import { useToast } from '../components/Toast'
 
+function PixelLeafAccent() {
+  const pixels = [
+    [6, 1, 4, 2, '#1DB954'],
+    [4, 3, 6, 2, '#2C5237'],
+    [2, 5, 8, 3, '#1E3826'],
+    [5, 4, 3, 2, '#3D6E4B'],
+    [4, 8, 5, 2, '#142419'],
+    [3, 10, 2, 3, '#2C5237'],
+    [2, 13, 1, 2, '#1E3826'],
+  ]
+
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      shapeRendering="crispEdges"
+      className="shrink-0"
+      aria-hidden="true"
+    >
+      {pixels.map(([x, y, w, h, fill], idx) => (
+        <rect key={idx} x={x} y={y} width={w} height={h} fill={fill} />
+      ))}
+    </svg>
+  )
+}
+
 export default function KanbanPage() {
   const { projectId } = useParams()
   const { user } = useAuth()
@@ -408,8 +435,9 @@ export default function KanbanPage() {
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
-            <h1 className="font-brand text-2xl uppercase tracking-wider text-[#EAEFEA]">
-              PROJECT: {project?.name || 'BOARD'}
+            <h1 className="font-brand font-bold text-3xl uppercase tracking-wider text-[#EAEFEA] flex items-center gap-2.5">
+              <PixelLeafAccent />
+              <span>PROJECT: {project?.name || 'BOARD'}</span>
             </h1>
             <XpProgressBar percentage={projectProgress} inline={true} />
           </div>
@@ -567,7 +595,7 @@ export default function KanbanPage() {
               >
                 <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#242E28]">
                   <div className="flex items-center gap-2">
-                    <span className="font-brand text-lg tracking-wider text-[#EAEFEA] uppercase">
+                    <span className="font-brand font-bold text-lg tracking-wider text-[#EAEFEA] uppercase">
                       {col}
                     </span>
                     <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-[#161B18] border border-[#242E28] text-[#8F9E94]">
@@ -594,7 +622,7 @@ export default function KanbanPage() {
                         draggable
                         onDragStart={(e) => handleDragStart(e, task._id)}
                         onClick={() => handleOpenDetail(task)}
-                        className={`p-3.5 rounded-lg bg-[#171C19] border transition cursor-grab active:cursor-grabbing hover:border-[#1DB954]/50 space-y-2.5 ${
+                        className={`p-3.5 rounded-lg bg-[#171C19] border transition-all duration-150 cursor-grab active:cursor-grabbing hover:-translate-y-0.5 hover:border-[#1DB954]/50 space-y-2.5 ${
                           dueSoon ? 'border-[#9E8242]/70' : 'border-[#26322B]'
                         } ${taskDone ? 'opacity-70' : ''}`}
                       >

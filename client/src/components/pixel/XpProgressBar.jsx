@@ -17,9 +17,10 @@ export default function XpProgressBar({
           {Array.from({ length: totalBlocks }).map((_, i) => (
             <div
               key={i}
-              className={`h-2.5 flex-1 rounded-[1px] transition-colors ${
+              style={{ transitionDelay: `${i * 20}ms` }}
+              className={`h-2.5 flex-1 rounded-[1px] transition-all duration-300 ${
                 i < filledBlocks
-                  ? 'bg-[#1DB954]'
+                  ? 'bg-[#1DB954] scale-y-100'
                   : 'bg-[#0C100E] border border-[#1E2621]'
               }`}
             />
@@ -40,9 +41,10 @@ export default function XpProgressBar({
         {Array.from({ length: totalBlocks }).map((_, i) => (
           <div
             key={i}
-            className={`h-3 flex-1 rounded-[1px] transition-colors ${
+            style={{ transitionDelay: `${i * 20}ms` }}
+            className={`h-3 flex-1 rounded-[1px] transition-all duration-300 ${
               i < filledBlocks
-                ? 'bg-[#1DB954]'
+                ? 'bg-[#1DB954] scale-y-100'
                 : 'bg-[#0C100E] border border-[#1E2621]'
             }`}
           />
